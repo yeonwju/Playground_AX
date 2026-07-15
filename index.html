@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>플레이그라운드 | 사내 AX 툴 공유 플랫폼</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#061426;
+  --navy-900:#0B2545;
+  --navy-800:#123163;
+  --navy-700:#1B3F7A;
+  --blue-600:#2563EB;
+  --blue-500:#3B82F6;
+  --sky-400:#38BDF8;
+  --indigo-500:#6366F1;
+  --indigo-600:#4F46E5;
+  --cyan-400:#22D3EE;
+  --bg:#F3F6FC;
+  --surface:#FFFFFF;
+  --surface-2:#EEF3FB;
+  --border:#DEE7F5;
+  --text-900:#0E1B2E;
+  --text-600:#4B5A73;
+  --text-400:#8091AA;
+  --success:#16A34A;
+  --warning:#D97706;
+  --danger:#DC2626;
+  --radius:14px;
+  --shadow-sm:0 1px 2px rgba(11,37,69,.06),0 1px 1px rgba(11,37,69,.04);
+  --shadow-md:0 8px 24px rgba(11,37,69,.10);
+  --shadow-lg:0 20px 48px rgba(11,37,69,.18);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  color:var(--text-900);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+.mono{font-family:'JetBrains Mono',monospace;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.container{max-width:1180px;margin:0 auto;padding:0 24px;}
+img,svg{display:block;max-width:100%;}
+
+/* ---------- Scrollbar niceties ---------- */
+::-webkit-scrollbar{height:8px;width:8px;}
+::-webkit-scrollbar-thumb{background:#C6D4EB;border-radius:8px;}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:linear-gradient(180deg,var(--navy-900),var(--navy-950));
+  box-shadow:0 2px 16px rgba(6,20,38,.25);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:0 24px;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+  display:flex;align-items:center;gap:9px;
+  font-size:19px;font-weight:800;color:#fff;letter-spacing:-.02em;
+  cursor:pointer;border:none;background:none;padding:0;
+}
+.logo .logo-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--sky-400),var(--indigo-500));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 1px rgba(255,255,255,.15) inset;
+}
+.nav-menu{display:flex;align-items:center;gap:6px;}
+.nav-menu button{
+  background:none;border:none;color:#B9C7E6;font-size:14.5px;font-weight:600;
+  padding:9px 16px;border-radius:9px;transition:.15s;
+}
+.nav-menu button:hover{background:rgba(255,255,255,.06);color:#fff;}
+.nav-menu button.active{background:rgba(56,189,248,.14);color:#7DD3FC;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-axp-chip{
+  display:flex;align-items:center;gap:6px;background:rgba(99,102,241,.16);
+  border:1px solid rgba(99,102,241,.35);color:#C7D2FE;font-size:12.5px;font-weight:700;
+  padding:5px 10px;border-radius:999px;
+}
+.nav-profile{
+  display:flex;align-items:center;gap:8px;background:none;border:none;padding:4px 6px 4px 4px;
+  border-radius:999px;transition:.15s;
+}
+.nav-profile:hover{background:rgba(255,255,255,.08);}
+.avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sky-400),var(--indigo-500));
+  color:#fff;font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.avatar.sm{width:24px;height:24px;font-size:10.5px;}
+.avatar.lg{width:64px;height:64px;font-size:22px;}
+.nav-profile-name{color:#fff;font-size:13.5px;font-weight:600;}
+
+/* ---------- Views ---------- */
+.view{display:none;padding:32px 0 80px;}
+.view.active{display:block;}
+.section-title{font-size:17px;font-weight:800;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;}
+.section-title .dot{width:6px;height:6px;border-radius:50%;background:var(--blue-600);}
+.eyebrow{font-size:12px;font-weight:700;color:var(--blue-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
+.icon{width:16px;height:16px;flex-shrink:0;}
+
+/* ---------- Home top row ---------- */
+.home-top{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:28px;}
+.recommend-card{
+  background:linear-gradient(135deg,var(--navy-900) 0%,var(--indigo-600) 130%);
+  border-radius:20px;padding:26px 28px;color:#fff;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:222px;
+}
+.recommend-card::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%);
+}
+.recommend-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);
+  font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;width:fit-content;margin-bottom:14px;}
+.recommend-headline{font-size:19px;font-weight:800;line-height:1.4;margin:0 0 4px;position:relative;z-index:1;}
+.recommend-sub{font-size:13px;color:#C9D6EE;margin:0 0 18px;position:relative;z-index:1;}
+.recommend-tool-row{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1;}
+.recommend-tool-chip{
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:12px;
+  padding:12px 14px;flex:1;min-width:220px;cursor:pointer;transition:.15s;
+}
+.recommend-tool-chip:hover{background:rgba(255,255,255,.18);transform:translateY(-1px);}
+.recommend-tool-chip .rtc-title{font-size:13.5px;font-weight:700;margin-bottom:3px;}
+.recommend-tool-chip .rtc-desc{font-size:12px;color:#C9D6EE;}
+
+.side-stack{display:flex;flex-direction:column;gap:14px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sm);}
+.axp-card{padding:16px 18px;position:relative;}
+.axp-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.axp-title{font-size:13px;font-weight:800;color:var(--navy-900);display:flex;align-items:center;gap:6px;}
+.info-btn{
+  width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text-600);font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;
+}
+.mountain-wrap{margin:4px 0 2px;}
+.axp-progress-label{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-600);margin-top:2px;}
+.axp-level-name{font-weight:800;color:var(--indigo-600);}
+
+.rank-mini-card{padding:14px 18px;}
+.rank-mini-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.rank-mini-top .section-title{margin:0;font-size:13px;}
+.rank-mini-item{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12.5px;}
+.medal{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.medal.g{background:linear-gradient(135deg,#FBBF24,#D97706);}
+.medal.s{background:linear-gradient(135deg,#CBD5E1,#94A3B8);}
+.medal.b{background:linear-gradient(135deg,#F0A16A,#C2703C);}
+.rank-mini-item .rmi-name{font-weight:700;flex:1;}
+.rank-mini-item .rmi-score{color:var(--indigo-600);font-weight:800;}
+
+/* ---------- Search & filter ---------- */
+.search-filter-bar{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
+.search-input-wrap{flex:1;min-width:240px;position:relative;}
+.search-input{
+  width:100%;padding:12px 16px 12px 40px;border-radius:12px;border:1.5px solid var(--border);
+  background:var(--surface);font-size:14px;color:var(--text-900);
+}
+.search-input:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.14);}
+.search-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-400);}
+.filter-select{
+  padding:0 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);
+  font-size:13.5px;font-weight:600;color:var(--text-600);min-width:126px;
+}
+
+/* ---------- Pill tabs ---------- */
+.pill-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.pill-tab{
+  padding:9px 16px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);
+  font-size:13px;font-weight:700;color:var(--text-600);transition:.15s;
+}
+.pill-tab.active{background:var(--navy-900);border-color:var(--navy-900);color:#fff;}
+.pill-tab:hover:not(.active){border-color:var(--blue-500);color:var(--blue-600);}
+
+/* ---------- Tool grid & cards ---------- */
+.tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media(max-width:980px){.tool-grid{grid-template-columns:repeat(2,1fr);}.home-top{grid-template-columns:1fr;}}
+.tool-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;
+  cursor:pointer;transition:.15s;position:relative;display:flex;flex-direction:column;gap:10px;
+}
+.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#C7D6F0;}
+.card-share-btn{
+  position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:8px;
+  background:var(--surface);border:1.5px solid var(--border);color:var(--text-400);
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;z-index:2;
+}
+.card-share-btn:hover{border-color:var(--blue-500);color:var(--blue-600);background:#EFF6FF;}
+.card-share-btn .icon{width:13px;height:13px;}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:7px;width:fit-content;letter-spacing:-.01em;}
+.badge.result{background:#DBEAFE;color:var(--blue-600);}
+.badge.method{background:#E0E7FF;color:var(--indigo-600);}
+.badge.both{background:linear-gradient(90deg,#DBEAFE,#E0E7FF);color:var(--navy-900);}
+.tool-card-title{font-size:14.5px;font-weight:800;line-height:1.4;margin:0;color:var(--navy-900);}
+.tool-card-desc{font-size:12.5px;color:var(--text-600);margin:0;flex:1;line-height:1.5;}
+.tool-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.tag{font-size:10.5px;font-weight:600;color:var(--text-600);background:var(--surface-2);padding:3px 8px;border-radius:6px;}
+.tool-card-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-400);}
+.tool-card-author{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--text-600);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tool-card-stats{display:flex;gap:7px;flex-shrink:0;}
+.stat-inline{display:flex;align-items:center;gap:3px;}
+.star-fav-icon{display:inline-flex;color:#F59E0B;}
+
+/* ---------- Store top strip ---------- */
+.store-recommend-strip{
+  background:linear-gradient(90deg,#EEF2FF,#E0F2FE);
+  border:1.5px dashed #A5B4FC;border-radius:18px;padding:18px 20px;margin-bottom:24px;
+}
+.store-recommend-strip .srs-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.srs-head-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.srs-task-select{min-width:180px;background:var(--surface);}
+.srs-collapse-btn{display:inline-flex;align-items:center;gap:5px;background:none;border:none;color:var(--text-600);font-size:12px;font-weight:700;padding:4px 2px;flex-shrink:0;}
+.srs-collapse-btn:hover{color:var(--blue-600);}
+.srs-collapse-chevron{display:inline-flex;transition:transform .2s;transform:rotate(90deg);}
+.srs-collapse-chevron .icon{width:13px;height:13px;}
+.srs-collapse-chevron.collapsed{transform:rotate(0deg);}
+.srs-badge{background:var(--indigo-600);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:7px;}
+.srs-head-text{font-size:13.5px;font-weight:700;color:var(--navy-900);}
+.srs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:980px){.srs-grid{grid-template-columns:repeat(2,1fr);}}
+.process-flow{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding-bottom:8px;}
+.process-step-col{display:flex;flex-direction:column;gap:10px;min-width:230px;max-width:250px;flex-shrink:0;}
+.process-step-label{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:12.3px;font-weight:800;color:var(--navy-900);background:var(--surface);border:1.5px solid var(--indigo-500);border-radius:10px;padding:9px 12px;}
+.process-step-cat{margin-left:auto;font-size:10px;font-weight:800;color:var(--indigo-600);background:#EEF2FF;padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.process-step-label .tsc-num{width:18px;height:18px;border-radius:50%;background:var(--indigo-500);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.process-arrow{display:flex;align-items:center;justify-content:center;color:var(--text-400);padding-top:20px;flex-shrink:0;width:30px;}
+.process-step-empty{border:1.5px dashed var(--border);border-radius:14px;padding:30px 10px;text-align:center;font-size:11.5px;color:var(--text-400);background:var(--surface);flex:1;display:flex;align-items:center;justify-content:center;}
+.process-flow-note{font-size:11.5px;color:var(--text-400);margin-top:10px;}
+.fusion-flow-task-block{padding-top:16px;margin-top:16px;border-top:1px dashed #C7D2FE;}
+.fusion-flow-task-block:first-of-type{padding-top:0;margin-top:0;border-top:none;}
+.fusion-flow-task-title{font-size:12.5px;font-weight:800;color:var(--navy-900);margin-bottom:10px;}
+.process-flow-note a{color:var(--blue-600);font-weight:700;cursor:pointer;}
+
+/* ---------- Quicklaunch ---------- */
+.quicklaunch-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0;}
+.quicklaunch-tile{
+  border-radius:16px;padding:18px 20px;display:flex;align-items:center;gap:14px;
+  border:1px solid var(--border);background:var(--surface);transition:.15s;
+}
+.quicklaunch-tile:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.ql-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px;flex-shrink:0;}
+.ql-icon.gemini{background:linear-gradient(135deg,#4285F4,#9B72F8);}
+.ql-icon.claude{background:linear-gradient(135deg,#D97757,#C2703C);}
+.ql-name{font-size:14.5px;font-weight:800;color:var(--navy-900);}
+.ql-desc{font-size:12px;color:var(--text-600);margin-top:2px;}
+.ql-go{margin-left:auto;color:var(--blue-600);font-weight:700;font-size:12.5px;}
+
+/* ---------- Newsletter row ---------- */
+.news-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;}
+.news-card{
+  min-width:230px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--surface);flex-shrink:0;cursor:pointer;transition:.15s;
+}
+.news-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.news-thumb{height:100px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:800;}
+.news-card-body{padding:12px 14px;}
+.news-card-cat{font-size:10.5px;font-weight:800;color:var(--blue-600);margin-bottom:4px;}
+.news-card-title{font-size:13px;font-weight:700;line-height:1.4;color:var(--navy-900);}
+
+/* ---------- Buttons ---------- */
+.btn{border-radius:11px;padding:11px 18px;font-size:13.5px;font-weight:700;border:1.5px solid transparent;display:inline-flex;align-items:center;gap:6px;transition:.15s;}
+.btn-primary{background:var(--blue-600);color:#fff;}
+.btn-primary:hover{background:#1D4ED8;}
+.btn-navy{background:var(--navy-900);color:#fff;}
+.btn-navy:hover{background:var(--navy-950);}
+.btn-outline{background:var(--surface);color:var(--navy-900);border-color:var(--border);}
+.btn-outline:hover{border-color:var(--blue-500);color:var(--blue-600);}
+.btn-ghost{background:none;color:var(--text-600);border:none;}
+.btn-ghost:hover{color:var(--blue-600);}
+.btn-sm{padding:7px 12px;font-size:12.5px;border-radius:9px;}
+.btn-block{width:100%;justify-content:center;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn-icon{display:inline-flex;align-items:center;width:36px;height:36px;padding:0;justify-content:center;border-radius:10px;background:var(--surface);border:1.5px solid var(--border);color:var(--text-600);flex-shrink:0;}
+.btn-icon:hover{border-color:var(--blue-500);color:var(--blue-600);}
+.btn-icon.active{background:#FEF3C7;border-color:#FCD34D;color:#B45309;}
+
+/* ---------- Detail view ---------- */
+.detail-back{display:flex;align-items:center;gap:6px;color:var(--text-600);font-size:13px;font-weight:700;margin-bottom:16px;background:none;border:none;}
+.detail-back:hover{color:var(--blue-600);}
+.detail-head{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:18px;}
+.detail-head-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:12px;}
+.detail-title{font-size:23px;font-weight:800;margin:10px 0 6px;color:var(--navy-900);letter-spacing:-.01em;}
+.detail-desc{font-size:14px;color:var(--text-600);margin:0 0 10px;line-height:1.6;}
+.detail-meta-line{font-size:12.5px;color:var(--text-400);margin:0 0 16px;line-height:1.6;}
+.detail-author-row{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.detail-author-meta{font-size:12.5px;color:var(--text-400);}
+.detail-author-meta b{color:var(--text-900);}
+.detail-stats-row{display:flex;gap:22px;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:16px;}
+.dstat{display:flex;flex-direction:column;gap:2px;}
+.dstat-num{font-size:17px;font-weight:800;color:var(--navy-900);}
+.dstat-label{font-size:11.5px;color:var(--text-400);font-weight:600;}
+.detail-tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.method-section{margin-bottom:22px;}
+.method-section .section-title{margin-bottom:14px;}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+.tabs-nav{display:flex;gap:4px;border-bottom:1.5px solid var(--border);margin-bottom:20px;}
+.tab-btn{padding:11px 18px;font-size:13.5px;font-weight:700;color:var(--text-400);background:none;border:none;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;}
+.tab-btn.active{color:var(--navy-900);border-color:var(--blue-600);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+.method-block{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;}
+.method-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.ai-tag{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;}
+.ai-tag.gemini{background:#EEF2FF;color:#4338CA;}
+.ai-tag.claude{background:#FDF0EB;color:#C2703C;}
+.ai-tag.notebooklm{background:#E0F2FE;color:#0369A1;}
+.ai-tag.nocode{background:#F1F5F9;color:#475569;}
+
+/* ---------- Detail 2-column layout ---------- */
+.detail-layout{display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start;}
+@media(max-width:900px){.detail-layout{grid-template-columns:1fr;}}
+.detail-side-col{display:flex;flex-direction:column;min-width:0;}
+.author-side-card{padding:22px 20px;text-align:center;}
+.author-side-avatar-row{display:flex;justify-content:center;margin-bottom:10px;}
+.author-side-name{font-size:15px;font-weight:800;color:var(--navy-900);}
+.author-side-dept{font-size:12px;color:var(--text-600);margin-top:2px;margin-bottom:12px;}
+.author-rank-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:800;padding:6px 14px;border-radius:999px;background:var(--surface-2);color:var(--navy-900);margin-bottom:14px;white-space:nowrap;max-width:100%;}
+.author-rank-chip.medal{background:linear-gradient(90deg,#FEF3C7,#FDE68A);color:#92400E;}
+.author-side-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:14px;border-top:1px solid var(--border);}
+.author-side-stat{display:flex;flex-direction:column;}
+.ass-num{font-size:14.5px;font-weight:800;color:var(--navy-900);}
+.ass-label{font-size:10px;color:var(--text-400);font-weight:600;margin-top:1px;}
+.author-side-date{font-size:11px;color:var(--text-400);margin-top:14px;padding-top:12px;border-top:1px solid var(--border);}
+
+.ai-connect-card{padding:18px 16px;margin-top:14px;}
+.ai-connect-title{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--navy-900);margin-bottom:12px;}
+.ai-connect-title .icon,.ai-connect-title svg{width:15px;height:15px;flex-shrink:0;}
+.ai-connect-btn{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface);margin-bottom:8px;text-align:left;}
+.ai-connect-btn:last-child{margin-bottom:0;}
+.ai-connect-btn:hover{border-color:#C7D6F0;box-shadow:var(--shadow-sm);}
+.ai-connect-icon{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:12px;flex-shrink:0;}
+.ai-connect-icon.gemini{background:linear-gradient(135deg,#4285F4,#9B72F8);}
+.ai-connect-icon.claude{background:linear-gradient(135deg,#D97757,#C2703C);}
+.ai-connect-label{flex:1;font-size:12.5px;font-weight:700;color:var(--navy-900);}
+.ai-connect-badge{font-size:9.5px;font-weight:800;color:var(--indigo-600);background:#EEF2FF;padding:2px 7px;border-radius:999px;flex-shrink:0;}
+
+/* ---------- Comments & QnA side by side ---------- */
+.social-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;}
+@media(max-width:820px){.social-grid{grid-template-columns:1fr;}}
+.social-card{padding:20px;}
+.social-card-head{font-size:14px;font-weight:800;margin-bottom:12px;color:var(--navy-900);}
+.prompt-box{background:var(--navy-950);border-radius:12px;padding:16px;margin-bottom:10px;}
+.prompt-step-label{color:#7DD3FC;font-size:11px;font-weight:700;margin-bottom:6px;}
+.prompt-text{color:#E5EDFB;font-size:12.3px;line-height:1.75;white-space:pre-wrap;margin:0;font-family:'JetBrains Mono',monospace;word-break:break-word;}
+.copy-btn{flex-shrink:0;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;}
+.copy-btn:hover{background:rgba(255,255,255,.2);}
+
+.mcp-btn-row{display:flex;gap:12px;}
+.mcp-card{flex:1;border:1.5px solid var(--border);border-radius:16px;padding:20px;text-align:left;background:var(--surface);}
+.mcp-card:hover{border-color:var(--blue-500);box-shadow:var(--shadow-sm);}
+.mcp-card-icon{width:38px;height:38px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.mcp-card-title{font-size:14px;font-weight:800;margin-bottom:4px;}
+.mcp-card-desc{font-size:12px;color:var(--text-600);}
+
+.comment-item,.qna-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+.comment-body{flex:1;}
+.comment-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.comment-name{font-size:13px;font-weight:700;}
+.comment-time{font-size:11px;color:var(--text-400);}
+.comment-text{font-size:13px;color:var(--text-600);line-height:1.55;}
+.qna-badge{background:#FEF3C7;color:var(--warning);font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;}
+.qna-answer{margin-top:8px;background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--text-600);}
+.input-row{display:flex;gap:8px;margin-top:14px;}
+.input-row input{flex:1;padding:11px 14px;border-radius:11px;border:1.5px solid var(--border);font-size:13px;}
+.input-row input:focus{outline:none;border-color:var(--blue-500);}
+
+/* ---------- My page ---------- */
+.mypage-head{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-bottom:26px;}
+@media(max-width:980px){.mypage-head{grid-template-columns:1fr;}}
+.profile-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;}
+.profile-top{display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+.profile-name{font-size:19px;font-weight:800;color:var(--navy-900);}
+.profile-dept{font-size:12.5px;color:var(--text-600);margin-top:2px;}
+.profile-rank-chip{margin-left:auto;background:var(--surface-2);color:var(--navy-900);font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:10px;display:flex;align-items:center;gap:5px;}
+.profile-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.profile-stat{background:var(--surface-2);border-radius:12px;padding:12px 8px;text-align:center;}
+.profile-stat-num{font-size:17px;font-weight:800;color:var(--navy-900);}
+.profile-stat-label{font-size:10.5px;color:var(--text-600);margin-top:2px;font-weight:600;}
+@media(max-width:640px){.profile-stats-grid{grid-template-columns:repeat(2,1fr);}}
+
+.mountain-large-card{background:linear-gradient(160deg,var(--navy-900),var(--navy-950));border-radius:20px;padding:22px 24px;color:#fff;position:relative;}
+.mountain-large-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.mountain-large-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px;}
+.info-btn.on-dark{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:#fff;}
+
+.tab-panel .tool-grid{margin-top:6px;}
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-400);}
+.empty-state .es-icon{margin:0 auto 14px;opacity:.5;}
+.empty-state-title{font-size:14px;font-weight:700;color:var(--text-600);margin-bottom:4px;}
+.empty-state-desc{font-size:12.5px;}
+
+/* ---------- Ranking ---------- */
+.ranking-top-note{font-size:12.5px;color:var(--text-600);background:var(--surface-2);border-radius:11px;padding:10px 16px;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.rank-metric-chips{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap;}
+.rank-table{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.rank-row{display:grid;grid-template-columns:52px 1fr 110px 90px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border);}
+.rank-row.is-me{background:#EEF2FF;box-shadow:inset 0 0 0 1.5px var(--indigo-500);border-radius:10px;}
+.rank-row-me-wrap{margin:6px 12px;border-radius:14px;background:#EEF2FF;box-shadow:inset 0 0 0 1.5px var(--indigo-500);overflow:hidden;}
+.rank-row-me-wrap .rank-row{border-bottom:1px dashed rgba(99,102,241,.3);padding-left:8px;padding-right:8px;}
+.rank-tip-row{padding:12px 20px 14px;font-size:12.5px;color:var(--navy-900);line-height:1.6;font-weight:600;}
+.rank-tip-row b{color:var(--indigo-600);}
+.rank-me-badge{display:inline-block;background:var(--indigo-600);color:#fff;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;vertical-align:middle;margin-left:4px;}
+.rank-row:last-child{border-bottom:none;}
+.rank-row.head{background:var(--surface-2);font-size:11.5px;font-weight:700;color:var(--text-400);padding:11px 20px;}
+.rank-num{font-size:14.5px;font-weight:800;color:var(--text-400);}
+.rank-num.top{color:var(--navy-900);}
+.rank-person{display:flex;align-items:center;gap:10px;}
+.rank-person-name{font-size:13.5px;font-weight:700;}
+.rank-person-dept{font-size:11.5px;color:var(--text-400);}
+.rank-score{font-size:14px;font-weight:800;color:var(--indigo-600);text-align:right;}
+.rank-bar-wrap{background:var(--surface-2);border-radius:6px;height:6px;overflow:hidden;}
+.rank-bar{height:100%;background:linear-gradient(90deg,var(--sky-400),var(--indigo-500));border-radius:6px;}
+
+/* ---------- Register wizard ---------- */
+.wizard-steps{display:flex;align-items:center;margin-bottom:32px;}
+.wizard-step{display:flex;align-items:center;gap:9px;flex:1;}
+.wizard-step-circle{width:30px;height:30px;border-radius:50%;background:var(--surface-2);color:var(--text-400);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;border:2px solid var(--border);flex-shrink:0;}
+.wizard-step.active .wizard-step-circle{background:var(--blue-600);border-color:var(--blue-600);color:#fff;}
+.wizard-step.done .wizard-step-circle{background:var(--navy-900);border-color:var(--navy-900);color:#fff;}
+.wizard-step-label{font-size:12.5px;font-weight:700;color:var(--text-400);white-space:nowrap;}
+.wizard-step.active .wizard-step-label,.wizard-step.done .wizard-step-label{color:var(--navy-900);}
+.wizard-line{flex:1;height:2px;background:var(--border);margin:0 6px;}
+.wizard-line.done{background:var(--navy-900);}
+@media(max-width:780px){.wizard-step-label{display:none;}}
+
+.wizard-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:32px;max-width:720px;margin:0 auto;}
+.wizard-panel-title{font-size:18px;font-weight:800;margin:0 0 6px;}
+.wizard-panel-sub{font-size:13px;color:var(--text-600);margin:0 0 26px;}
+.type-choice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:640px){.type-choice-grid{grid-template-columns:1fr;}}
+.type-choice{border:1.5px solid var(--border);border-radius:16px;padding:20px 16px;text-align:left;background:var(--surface);}
+.type-choice:hover{border-color:var(--blue-500);}
+.type-choice.selected{border-color:var(--blue-600);background:#EFF6FF;box-shadow:0 0 0 3px rgba(37,99,235,.12);}
+.type-choice-icon{width:38px;height:38px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.type-choice-title{font-size:14px;font-weight:800;margin-bottom:4px;}
+.type-choice-desc{font-size:11.8px;color:var(--text-600);line-height:1.5;}
+
+.form-group{margin-bottom:18px;}
+.form-label{font-size:13px;font-weight:700;margin-bottom:7px;display:block;color:var(--navy-900);}
+.form-hint{font-size:11.5px;color:var(--text-400);margin-top:5px;}
+.form-input,.form-textarea,.form-select{width:100%;padding:11px 14px;border-radius:11px;border:1.5px solid var(--border);font-size:13.5px;font-family:inherit;color:var(--text-900);background:var(--surface);}
+.form-input:focus,.form-textarea:focus,.form-select:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.12);}
+.form-textarea{resize:vertical;min-height:80px;line-height:1.6;}
+.form-radio-row{display:flex;gap:10px;flex-wrap:wrap;}
+.radio-pill{border:1.5px solid var(--border);border-radius:10px;padding:9px 14px;font-size:12.8px;font-weight:600;background:var(--surface);}
+.radio-pill.sm{padding:5px 10px;font-size:11px;border-radius:8px;}
+.task-step-edit-block{border:1.5px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--surface-2);}
+.task-step-cat-picker{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0 30px;}
+.radio-pill.selected{border-color:var(--blue-600);background:#EFF6FF;color:var(--blue-600);font-weight:800;}
+.prompt-step-block{border:1.5px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--surface-2);}
+.prompt-step-block-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.prompt-step-num{font-size:12px;font-weight:800;color:var(--indigo-600);}
+.remove-step-btn{color:var(--danger);font-size:11.5px;font-weight:700;background:none;border:none;}
+.add-step-btn{border:1.5px dashed var(--border);border-radius:12px;padding:12px;width:100%;background:none;color:var(--blue-600);font-weight:700;font-size:13px;}
+.add-step-btn:hover{border-color:var(--blue-500);background:#EFF6FF;}
+
+.wizard-actions{display:flex;justify-content:space-between;margin-top:26px;}
+
+.verify-panel{text-align:center;padding:40px 10px;}
+.verify-line{display:flex;align-items:center;gap:12px;padding:14px 20px;border:1.5px solid var(--border);border-radius:14px;margin-bottom:12px;text-align:left;}
+.verify-spinner{width:18px;height:18px;border:2.5px solid var(--surface-2);border-top-color:var(--blue-600);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.verify-check-icon{width:18px;height:18px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.verify-line-text{font-size:13.5px;font-weight:700;flex:1;}
+.verify-line-sub{font-size:11.5px;color:var(--text-400);}
+.fusion-run-done{margin-top:14px;padding:14px 16px;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:12px;font-size:12.5px;color:#166534;line-height:1.7;}
+
+.approve-panel{text-align:center;padding:44px 10px;}
+.approve-icon{width:64px;height:64px;border-radius:50%;background:#FEF3C7;color:var(--warning);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+.deploy-icon{width:64px;height:64px;border-radius:50%;background:#DCFCE7;color:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
+
+/* ---------- Fusion ---------- */
+.fusion-layout{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start;}
+@media(max-width:960px){.fusion-layout{grid-template-columns:1fr;}}
+.fusion-palette{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;position:sticky;top:80px;}
+.fusion-palette-title{font-size:12.5px;font-weight:800;color:var(--text-600);margin-bottom:10px;}
+.fusion-palette-filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.fusion-palette-filters .search-input-wrap{min-width:0;}
+.fusion-palette-filters .search-input{padding:9px 12px 9px 34px;font-size:12.5px;}
+.fusion-palette-filter-row{display:flex;gap:6px;}
+.fusion-palette-filter-row select{flex:1;min-width:0;font-size:12px;padding:0 8px;height:34px;}
+.fusion-palette-list{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow-y:auto;}
+.fusion-palette-empty{font-size:12px;color:var(--text-400);padding:14px 4px;}
+.palette-item{
+  border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--surface);
+  cursor:grab;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-shrink:0;
+}
+.palette-item:active{cursor:grabbing;}
+.palette-item .pi-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.palette-item .pi-title{cursor:pointer;}
+.palette-item .pi-title:hover{color:var(--blue-600);text-decoration:underline;}
+.palette-item .pi-io{font-size:10px;color:var(--text-400);font-weight:600;margin-left:auto;}
+.fusion-canvas{
+  background:var(--surface);border:2px dashed var(--border);border-radius:18px;min-height:420px;padding:24px;
+  display:flex;flex-direction:column;align-items:stretch;gap:10px;
+}
+.fusion-canvas.dragover{border-color:var(--blue-500);background:#F5F9FF;}
+.fusion-node-row{display:flex;align-items:center;gap:10px;}
+.fusion-node{
+  flex:1;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--surface);
+  display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm);
+}
+.fn-index{width:26px;height:26px;border-radius:8px;background:var(--navy-900);color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.fn-body{flex:1;}
+.fn-title{font-size:13.5px;font-weight:800;}
+.fn-io{font-size:11px;color:var(--text-400);margin-top:2px;}
+.fn-remove{background:none;border:none;color:var(--text-400);font-size:15px;padding:4px;}
+.fn-remove:hover{color:var(--danger);}
+.connector-ok{display:flex;align-items:center;gap:8px;padding-left:12px;color:var(--success);font-size:11.5px;font-weight:700;}
+.connector-warn{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFF7ED;border:1.5px dashed #FDBA74;
+  border-radius:12px;padding:10px 14px;margin-left:12px;
+}
+.connector-warn-text{font-size:11.8px;color:var(--warning);font-weight:700;display:flex;align-items:center;gap:6px;}
+.fusion-empty{text-align:center;color:var(--text-400);padding:60px 10px;}
+.fusion-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.converter-node{background:#FFF7ED;border-color:#FDBA74;}
+.converter-node .fn-index{background:var(--warning);}
+
+/* ---------- Modal & toast ---------- */
+.modal-overlay{position:fixed;inset:0;background:rgba(6,20,38,.55);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;}
+.modal-box{background:var(--surface);border-radius:20px;max-width:460px;width:100%;padding:28px;max-height:86vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.modal-close{position:absolute;top:0;right:0;}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.modal-title{font-size:16.5px;font-weight:800;display:inline-flex;align-items:center;gap:7px;}
+.modal-x{background:var(--surface-2);border:none;width:28px;height:28px;border-radius:8px;color:var(--text-600);font-size:14px;}
+.stage-row{display:flex;gap:12px;padding:12px 10px;border-bottom:1px solid var(--border);align-items:flex-start;border-radius:10px;}
+.stage-row:last-child{border-bottom:none;}
+.stage-row.is-current{background:#EEF2FF;border-bottom-color:transparent;}
+.stage-row.is-current:hover{background:#E0E7FF;}
+.stage-num{width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--text-600);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stage-num.current{background:var(--indigo-600);color:#fff;}
+.stage-name{font-size:13.5px;font-weight:800;}
+.stage-focus{font-size:11.5px;color:var(--indigo-600);font-weight:700;margin-top:3px;}
+.stage-range{font-size:11.5px;color:var(--text-400);margin-top:2px;}
+.stage-req-list{margin:8px 0 0;padding-left:18px;}
+.stage-req-list li{font-size:11.8px;color:var(--text-600);line-height:1.7;}
+.quest-list{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+.quest-item{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:11px;background:var(--surface-2);}
+.quest-item.done{background:#F0FDF4;}
+.quest-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.quest-check.done{background:var(--success);border-color:var(--success);}
+.quest-label{flex:1;font-size:12.6px;font-weight:700;color:var(--text-900);}
+.quest-item.done .quest-label{color:var(--text-400);text-decoration:line-through;}
+.quest-progress{font-size:11.5px;font-weight:800;color:var(--indigo-600);flex-shrink:0;}
+.quest-tooltip{
+  display:none;position:fixed;transform:translate(-50%,calc(-100% - 14px));
+  background:var(--navy-950);color:#fff;padding:9px 13px;border-radius:10px;
+  font-size:11.5px;line-height:1.5;white-space:nowrap;box-shadow:var(--shadow-lg);
+  z-index:3000;pointer-events:none;
+}
+.quest-tooltip::after{
+  content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);
+  width:9px;height:9px;background:var(--navy-950);border-radius:2px;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.quest-tooltip-stage{font-weight:800;color:#fff;}
+.quest-tooltip-axp{color:#93C5FD;margin-top:2px;}
+.quest-item.done .quest-progress{color:var(--success);}
+.share-messenger-icon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--blue-600),var(--indigo-500));display:flex;align-items:center;justify-content:center;margin:0 auto;color:#fff;}
+.share-messenger-icon .icon{width:26px;height:26px;}
+
+.toast-wrap{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:8px;align-items:center;}
+.toast{
+  background:var(--navy-950);color:#fff;font-size:13px;font-weight:600;padding:12px 20px;border-radius:11px;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;animation:toastin .25s ease;
+}
+@keyframes toastin{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.link-share-box{display:flex;gap:8px;margin-top:10px;}
+.link-share-box input{flex:1;background:var(--surface-2);border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-size:12px;color:var(--text-600);}
+
+/* ---------- Journey (AXP) ---------- */
+.journey-strip{display:flex;align-items:center;margin:10px 0 6px;}
+.journey-node{display:flex;flex-direction:column;align-items:center;gap:0;}
+.journey-icon-badge{
+  width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);
+  color:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;
+}
+.journey-node.done .journey-icon-badge{background:rgba(56,189,248,.22);border-color:#38BDF8;color:#7DD3FC;}
+.journey-node.current .journey-icon-badge{background:#38BDF8;border-color:#38BDF8;color:#0B2545;width:36px;height:36px;box-shadow:0 0 0 5px rgba(56,189,248,.18);}
+.journey-line{flex:1;height:2px;background:rgba(255,255,255,.16);margin:0 2px;}
+.journey-line.done{background:#38BDF8;}
+.stage-icon-chip{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--indigo-600);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.stage-icon-chip.current{background:var(--indigo-600);color:#fff;}
+
+/* ---------- My tasks ---------- */
+.task-section-card{padding:20px 22px;margin-bottom:22px;}
+.profile-quest-block{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);}
+.profile-quest-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.task-section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+.task-section-desc{font-size:12px;color:var(--text-600);margin:0 0 16px;}
+.task-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:700px){.task-card-grid{grid-template-columns:1fr;}}
+.task-card{border:1.5px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:0;background:var(--surface-2);}
+.task-card:last-child{margin-bottom:0;}
+.task-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.task-cat-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.task-card-title{font-size:14px;font-weight:800;color:var(--navy-900);}
+.task-timeline{display:flex;flex-direction:column;}
+.task-timeline-item{display:flex;gap:14px;}
+.task-timeline-marker{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.task-timeline-num{width:26px;height:26px;border-radius:50%;background:var(--indigo-500);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--surface-2);}
+.task-timeline-line{width:2px;flex:1;background:var(--border);margin:4px 0;min-height:14px;}
+.task-timeline-text{flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:13.5px;font-weight:700;color:var(--text-900);line-height:1.5;padding:3px 0 20px;}
+.task-timeline-item:last-child .task-timeline-text{padding-bottom:2px;}
+.task-step-cat-label{margin-left:auto;flex-shrink:0;font-size:10.5px;font-weight:800;color:var(--indigo-600);background:#EEF2FF;border:1px solid #C7D2FE;padding:3px 10px;border-radius:999px;letter-spacing:.01em;}
+.task-del-btn{background:none;border:none;color:var(--text-400);font-size:12px;font-weight:700;}
+.task-del-btn:hover{color:var(--danger);}
+
+/* ---------- Prompt customization ---------- */
+.prompt-step-label-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+.customize-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(217,119,6,.18);color:#FBBF24;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;}
+.prompt-edit-textarea{width:100%;background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.3);border-radius:10px;color:#E5EDFB;font-size:12.3px;line-height:1.75;padding:10px 12px;min-height:120px;font-family:'JetBrains Mono',monospace;}
+.prompt-actions-row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;}
+.toggle-pill{border:1.5px solid var(--border);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;background:var(--surface);color:var(--text-400);display:inline-flex;align-items:center;gap:5px;}
+.toggle-pill.on{border-color:var(--warning);background:#FFF7ED;color:var(--warning);}
+
+/* ---------- Subtype tag (MCP / 자동화 스크립트) ---------- */
+.subtype-tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:var(--surface-2);color:var(--navy-900);}
+
+/* ---------- Result "use now" browser mockup ---------- */
+.browser-mock{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-md);}
+.browser-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);}
+.browser-dots{display:flex;gap:6px;flex-shrink:0;}
+.browser-dots span{width:10px;height:10px;border-radius:50%;background:#DEE7F5;display:block;}
+.browser-url{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--text-600);display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.browser-content{padding:28px;min-height:440px;background:linear-gradient(180deg,#F8FAFE,#EEF3FB);}
+.mock-app-shell{max-width:760px;margin:0 auto;}
+.mock-app-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+.mock-app-logo{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;flex-shrink:0;}
+.mock-panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:12px;}
+.mock-source-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;font-size:12.5px;color:var(--text-600);background:var(--surface-2);margin-bottom:6px;}
+.mock-chat-bubble{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:12.8px;color:var(--text-600);line-height:1.65;margin-bottom:10px;}
+.mock-chat-bubble.user{background:#EFF6FF;color:var(--navy-900);margin-left:40px;}
+.mock-chat-bubble.ai{margin-right:40px;}
+.mock-dl-row{display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);border-radius:10px;padding:10px 14px;margin-top:10px;}
+
+/* ---------- Code runner (Colab-like) ---------- */
+.colab-layout{display:grid;grid-template-columns:1fr 260px;gap:16px;align-items:start;}
+@media(max-width:900px){.colab-layout{grid-template-columns:1fr;}}
+.code-panel{background:var(--navy-950);border-radius:16px;overflow:hidden;}
+.code-panel-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#0E1B2E;border-bottom:1px solid rgba(255,255,255,.08);}
+.code-panel-filename{color:#E5EDFB;font-size:12.5px;font-weight:700;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:8px;}
+.run-btn{background:var(--success);color:#fff;border:none;font-size:12px;font-weight:800;padding:8px 16px;border-radius:9px;display:inline-flex;align-items:center;gap:6px;}
+.run-btn:hover{background:#15803D;}
+.run-btn:disabled{opacity:.6;}
+.code-editor{color:#CBE4FF;font-family:'JetBrains Mono',monospace;font-size:12.2px;line-height:1.7;padding:18px;white-space:pre;overflow-x:auto;margin:0;}
+.code-console{border-top:1px solid rgba(255,255,255,.1);background:#050B18;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#7DD3FC;line-height:1.8;min-height:70px;white-space:pre-wrap;}
+.code-console .console-muted{color:#5B6B85;}
+.file-panel{display:flex;flex-direction:column;gap:12px;}
+.upload-zone{border:1.5px dashed var(--border);border-radius:14px;padding:22px 14px;text-align:center;font-size:12px;color:var(--text-400);background:var(--surface);transition:.15s;}
+.upload-zone.dragover{border-color:var(--blue-500);background:#F5F9FF;color:var(--blue-600);}
+.file-panel-title{font-size:12px;font-weight:800;color:var(--text-600);}
+.file-chip{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:12px;}
+.file-chip-icon{width:26px;height:26px;border-radius:7px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--blue-600);}
+.file-chip-name{flex:1;font-weight:700;color:var(--navy-900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.file-chip-dl{color:var(--blue-600);font-size:11px;font-weight:800;background:none;border:none;flex-shrink:0;}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <button class="logo" onclick="go('home')">
+      <span class="logo-mark">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 20l6-11 4 6 3-5 5 10H3z"/></svg>
+      </span>
+      플레이그라운드
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <button data-nav="store" onclick="go('store')">AX 툴 스토어</button>
+      <button data-nav="fusion" onclick="go('fusion')">AX 툴 융합</button>
+      <button data-nav="ranking" onclick="go('ranking')">랭킹</button>
+    </div>
+    <div class="nav-right">
+      <div class="nav-axp-chip">
+        <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C7D2FE" stroke-width="2.2"><path d="M3 20l6-11 4 6 3-5 5 10H3z"/></svg>
+        AXP <span id="navAxpVal">320</span>
+      </div>
+      <button class="nav-profile" onclick="go('mypage')">
+        <span class="avatar sm" id="navAvatar">김</span>
+        <span class="nav-profile-name" id="navName">김민준</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="view-home"></section>
+
+  <!-- ================= STORE ================= -->
+  <section class="view" id="view-store"></section>
+
+  <!-- ================= DETAIL ================= -->
+  <section class="view" id="view-detail"></section>
+
+  <!-- ================= MYPAGE ================= -->
+  <section class="view" id="view-mypage"></section>
+
+  <!-- ================= RANKING ================= -->
+  <section class="view" id="view-ranking"></section>
+
+  <!-- ================= REGISTER ================= -->
+  <section class="view" id="view-register"></section>
+
+  <!-- ================= FUSION ================= -->
+  <section class="view" id="view-fusion"></section>
+
+  <!-- ================= RESULT USE (mock landing) ================= -->
+  <section class="view" id="view-resultuse"></section>
+
+  <!-- ================= CODE RUN (Colab-like) ================= -->
+  <section class="view" id="view-coderun"></section>
+
+</main>
+
+<div id="modalRoot"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* =========================================================================
+   MOCK DATA
+========================================================================= */
+const ICONS = {
+  search:'<svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+  heart:(f)=>`<svg class="icon" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9C.7 8.4 2.4 5 6 5c2 0 3.4 1 4 2.3C10.6 6 12 5 14 5c3.6 0 5.3 3.4 3.5 7-2.5 4.4-9.5 9-9.5 9z"/></svg>`,
+  comment:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  link:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.5-1.5"/></svg>',
+  share:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+  fusion:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>',
+  star:(f)=>`<svg class="icon" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21 7.5 13.5 2 9h7z"/></svg>`,
+  check:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>',
+  arrowRight:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+  newsIcon:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+  flag:'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4h13l-3 4 3 4H5"/></svg>',
+  bulb:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a6 6 0 0 0-4 10.5c.6.6 1 1.2 1 2.5h6c0-1.3.4-1.9 1-2.5A6 6 0 0 0 12 2z"/></svg>',
+  plus:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>',
+};
+
+const USER = {
+  name:'김민준', dept:'AI혁신팀 · 데이터분석가', initials:'김',
+  myTask:'매일 아침 AI 관련 뉴스를 찾고 보고서를 작성한다', axp:320,
+  registered:5, used:23, likes:41, comments:12, rank:7, visits:58
+};
+
+const STAGES = [
+  {name:'비기너', focus:'생성형 AI 활용', min:0, max:99, target:100, desc:'울창한 숲을 지나 산 아래 첫 캠프에 도착하는 단계',
+    requirements:['사내 제공 생성형 AI 접속']},
+  {name:'브론즈', focus:'업무에 AX 툴 적용', min:100, max:499, target:500, desc:'가파른 능선을 타고 오르며 시야를 넓혀가는 단계',
+    requirements:['나의 업무 등록 3건','추천받은 AX 툴 활용 5건','즐겨찾기 10건','댓글 5건']},
+  {name:'실버', focus:'AX 툴 생성 및 공유', min:500, max:999, target:1000, desc:'만년설과 빙벽을 가로지르는 험난한 단계',
+    requirements:['AX 툴 등록 5건','AX 툴 사용 10건','공유 10건']},
+  {name:'골드', focus:'AX 툴 간 융합', min:1000, max:4999, target:5000, desc:'구름 위로 솟은 첨탑 정상에 가까워지는 단계',
+    requirements:['AX 융합 기능 활용 5건','댓글 20건','AX 툴 등록 20건','AX 툴 사용 30건']},
+  {name:'마스터', focus:'AX 툴 활용 마스터', min:5000, max:999999, target:10000, desc:'정상에 올라 빛나는 첨탑을 마주하는 최상위 단계',
+    requirements:['댓글 50건','QnA 10건','AX 툴 등록 50건','AX 툴 활용 50건']},
+];
+function stageOf(axp){ let i=STAGES.findIndex(s=>axp>=s.min&&axp<=s.max); return i<0?4:i; }
+/* 지도(등반 경로) 아이콘 — AXP 카드의 i 버튼을 대체 */
+function mapIconSvg(){
+  return '🗺️';
+}
+/* small line-icon per stage (checkpoints on the same mountain), used in journey strip & info modal */
+function stageIconSvg(idx){
+  const icons = [
+    '<path d="M12 3L3 20h18L12 3z"/><path d="M12 3v17" stroke-width="1.2"/>', // 베이스캠프: 텐트
+    '<path d="M2 18l4-8 4 5 4-10 4 7 4-6 2 12H2z"/>', // 능선 구간: 능선
+    '<path d="M12 2v20M4.5 6l15 12M19.5 6l-15 12" stroke-width="1.6"/>', // 빙설 지대: 눈꽃
+    '<path d="M3 17a4 4 0 0 1 1-7.9A5 5 0 0 1 13 8a4 4 0 0 1 1 7.9z"/><path d="M12 2l2 6h-4z"/>', // 첨탑 근접: 구름+첨탑
+    '<path d="M12 2l2.5 7L21 12l-6.5 3L12 22l-2.5-7L3 12l6.5-3z"/>', // 빛의 정상: 크리스탈
+  ];
+  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[idx]}</svg>`;
+}
+
+const TOOLS = [
+ {id:'t1',title:'조간 AI 뉴스 요약 리포트',desc:'매일 아침 AI 관련 뉴스를 자동 수집해 핵심만 요약한 리포트를 생성합니다.',type:'method',cat:'문서 작업',job:'전략기획',tags:['뉴스요약','자동화'],author:'이서연',dept:'전략기획팀',likes:58,fusion:9,share:34,comments:14,uses:120,date:'2026.07.02',ai:'gemini',inType:'텍스트',outType:'텍스트',
+   prompts:[
+     {step:'STEP 1 · 뉴스 수집',text:"## Role\n너는 사내 전략기획팀을 위한 AI 뉴스 리서치 어시스턴트야.\n\n## Context\n- 대상 독자: 팀장급 임원\n- 목적: 매일 아침 브리핑에 활용할 최신 AI 동향 정리\n\n## Instructions\n1. 최근 24시간 이내 발행된 생성형 AI 관련 국내외 뉴스를 검색해줘.\n2. 신뢰도 높은 매체(로이터, 블룸버그, 전자신문 등) 위주로 10건을 선별해줘.\n3. 각 기사의 제목, 출처, 발행일, 원문 링크를 표로 정리해줘.\n\n## Output Format\n| 제목 | 출처 | 발행일 | 링크 |\n|---|---|---|---|\n\n## Constraints\n- 중복 주제는 1건으로 통합할 것\n- 광고성/보도자료성 기사는 제외할 것"},
+     {step:'STEP 2 · 요약',needsCustom:true,text:"## Role\n너는 산업 임팩트 분석가야.\n\n## Context\n- 회사 업종: (여기에 우리 회사 업종을 입력하세요. 예: 제조업/금융업/유통업)\n- 위 STEP 1에서 수집한 뉴스 목록을 입력으로 받는다.\n\n## Instructions\n1. 각 기사를 3줄 이내로 핵심만 요약해줘.\n2. 우리 회사 업무에 미치는 영향도를 [상/중/하]로 평가하고 근거를 1줄로 덧붙여줘.\n3. 영향도가 '상'인 기사를 최상단으로 정렬해줘.\n\n## Output Format\n- [영향도] 기사 제목\n  - 요약: ...\n  - 영향 근거: ...\n\n## Constraints\n- 추측성 해석은 '(추정)'이라고 표시할 것"},
+     {step:'STEP 3 · 리포트화',needsCustom:true,text:"## Role\n너는 팀장 보고용 이메일을 작성하는 비서야.\n\n## Instructions\n1. 위 요약 내용을 바탕으로 이메일 초안을 작성해줘.\n2. 두괄식 구조: 핵심 결론 → 상세 내용 순서로 작성할 것.\n3. 존댓말을 사용하고 문장은 간결하게 유지할 것.\n4. 이메일 제목도 함께 제안해줘.\n\n## Output Format\n제목: ...\n\n안녕하세요, (팀장님 성함)님.\n\n오늘의 AI 동향을 요약해 보고드립니다.\n\n1. ...\n2. ...\n\n감사합니다."}
+   ]},
+ {id:'t2',title:'문서 내용 요약 어시스턴트',desc:'회의 녹음, 문서, 텍스트 등 다양한 콘텐츠를 업로드하면 핵심 안건과 내용을 자동으로 요약해줍니다.',type:'result',cat:'요약',job:'공통',tags:['회의','요약'],author:'박도윤',dept:'경영지원팀',likes:91,fusion:14,share:52,comments:22,uses:210,date:'2026.06.28',resultType:'NotebookLM',link:'https://notebooklm.google.com/',inType:'문서',outType:'텍스트'},
+ {id:'t3',title:'일정 우선순위 계산 어시스턴트',desc:'여러 일정과 업무 목록을 입력하면 마감일과 중요도를 기준으로 우선순위를 계산해줍니다.',type:'method',cat:'일정',job:'기획',tags:['우선순위'],author:'김민준',dept:'AI혁신팀',likes:73,fusion:11,share:29,comments:9,uses:96,date:'2026.06.20',ai:'claude',inType:'텍스트',outType:'텍스트',
+   prompts:[
+     {step:'STEP 1 · 일정 정리',text:"## Role\n너는 일정 관리 컨설턴트야.\n\n## Instructions\n1. 입력된 일정/업무 목록을 마감일, 소요시간, 담당자 기준으로 표로 정리해줘.\n2. 마감일이 불명확한 항목은 '미정'으로 표시해줘.\n\n## Output Format\n| 업무명 | 마감일 | 소요시간 | 담당자 |\n|---|---|---|---|"},
+     {step:'STEP 2 · 우선순위 계산',text:"## Role\n너는 우선순위 산정 전문가야.\n\n## Context\n- 위 STEP 1에서 정리한 업무 목록을 입력으로 받는다.\n- 우선순위 기준: 마감 임박도(50%) + 중요도(30%) + 소요시간(20%)\n\n## Instructions\n1. 각 업무의 우선순위 점수를 100점 만점으로 계산해줘.\n2. 점수가 높은 순으로 정렬한 최종 우선순위 리스트를 작성해줘.\n3. 상위 3개 업무는 이유를 함께 설명해줘.\n\n## Output Format\n### 우선순위 리스트\n1. [업무명] - 점수: XX점\n2. ...\n\n### 상위 3개 선정 이유\n- ..."}
+   ]},
+ {id:'t4',title:'고객 문의 자동 분류 MCP',desc:'고객센터 문의 텍스트를 유형별로 자동 분류하고 담당 부서까지 매칭합니다.',type:'both',bothKind:'mcp',cat:'고객대응',job:'CS',tags:['MCP','자동분류'],author:'최지우',dept:'고객경험팀',likes:64,fusion:7,share:38,comments:17,uses:143,date:'2026.06.15',ai:'claude',inType:'텍스트',outType:'텍스트',link:'https://internal.playground/mcp/t4-guide',
+   prompts:[
+     {step:'STEP 1 · 분류 기준 정의',text:"## Role\n너는 CS 운영 프로세스 설계자야.\n\n## Instructions\n1. 고객 문의 유형을 [환불/배송/품질/기타] 4가지로 정의해줘.\n2. 각 유형별 판단 기준(키워드, 문맥 특징)을 3개씩 제시해줘.\n3. 유형이 모호한 경우의 처리 규칙도 정의해줘.\n\n## Output Format\n### [유형명]\n- 판단 기준: ...\n- 예시 문장: ..."},
+     {step:'STEP 2 · 분류 실행',needsCustom:true,text:"## Role\n너는 고객 문의 자동 분류 시스템이야.\n\n## Context\n- 위에서 정의한 4가지 유형 기준을 사용한다.\n- 담당 부서 매핑: (여기에 우리 조직의 부서명을 입력하세요. 예: 환불→CS1팀)\n\n## Instructions\n1. 아래 문의 목록을 유형별로 분류해줘.\n2. 담당 부서와 처리 우선순위(상/중/하)를 함께 표기해줘.\n3. 분류 근거를 1줄로 덧붙여줘.\n\n## Output Format\n| 문의 내용 | 유형 | 담당 부서 | 우선순위 | 근거 |\n|---|---|---|---|---|"}
+   ]},
+ {id:'t5',title:'뉴스레터 카드뉴스 생성기',desc:'텍스트만 넣으면 사내 뉴스레터용 카드뉴스 이미지를 자동으로 만들어줍니다.',type:'result',cat:'디자인',job:'마케팅',tags:['카드뉴스','노코드'],author:'정하늘',dept:'커뮤니케이션팀',likes:210,fusion:19,share:61,comments:31,uses:188,date:'2026.07.05',resultType:'노코드 툴',link:'https://internal.playground/tools/cardnews',inType:'텍스트',outType:'이미지'},
+ {id:'t6',title:'프롬프트 기반 코드리뷰 어시스턴트',desc:'PR 코드를 붙여넣으면 컨벤션, 잠재 버그, 개선점을 리뷰해줍니다.',type:'method',cat:'개발',job:'엔지니어링',tags:['코드리뷰','QA'],author:'한도현',dept:'플랫폼개발팀',likes:190,fusion:12,share:45,comments:19,uses:167,date:'2026.06.30',ai:'claude',inType:'코드',outType:'텍스트',
+   prompts:[
+     {step:'STEP 1 · 컨벤션 체크',needsCustom:true,text:"## Role\n너는 시니어 코드 리뷰어야.\n\n## Context\n- 팀 컨벤션: (여기에 우리 팀 컨벤션을 입력하세요. 예: camelCase, 함수당 40줄 이하, 매직넘버 금지)\n\n## Instructions\n1. 아래 코드가 위 컨벤션을 지키는지 항목별로 점검해줘.\n2. 위반 사항은 파일명과 라인 번호를 함께 표기해줘.\n\n## Output Format\n- [준수/위반] 항목명 — 위치 — 코멘트"},
+     {step:'STEP 2 · 리스크 진단',text:"## Role\n너는 QA 엔지니어야.\n\n## Instructions\n1. 잠재적 버그, 예외처리 누락, 성능 이슈를 각각 찾아줘.\n2. 심각도를 [상/중/하]로 표기해줘.\n3. 재현 가능한 시나리오가 있다면 함께 설명해줘.\n\n## Output Format\n### [심각도] 이슈 제목\n- 위치: ...\n- 설명: ...\n- 재현 시나리오: ..."},
+     {step:'STEP 3 · 개선 제안',text:"## Instructions\n1. 위에서 찾은 이슈에 대한 수정 코드를 diff 형식으로 제안해줘.\n2. 변경 이유를 코드 아래에 한 줄로 설명해줘.\n\n## Output Format\n```diff\n- 기존 코드\n+ 수정 코드\n```\n설명: ..."}
+   ]},
+ {id:'t7',title:'경쟁사 가격 모니터링 크롤러',desc:'지정한 웹사이트를 정기적으로 크롤링해 상품 가격 변동을 자동으로 수집하고 정리해줍니다.',type:'both',bothKind:'script',cat:'크롤링',job:'데이터분석',tags:['자동화','가격모니터링'],author:'윤소미',dept:'AI혁신팀',likes:200,fusion:10,share:33,comments:11,uses:134,date:'2026.07.08',ai:'gemini',inType:'URL',outType:'텍스트',
+   scriptLang:'python',
+   scriptCode:"import requests\nfrom bs4 import BeautifulSoup\nimport csv\nfrom datetime import date\n\nTARGET_URL = \"https://example-shop.com/products\"\n\ndef crawl_price_list(url: str) -> list:\n    \"\"\"지정한 페이지에서 상품명과 가격 정보를 크롤링한다.\"\"\"\n    res = requests.get(url, headers={\"User-Agent\": \"Mozilla/5.0\"})\n    res.raise_for_status()\n    soup = BeautifulSoup(res.text, \"html.parser\")\n\n    items = []\n    for card in soup.select(\".product-card\"):\n        name = card.select_one(\".product-name\").get_text(strip=True)\n        price = card.select_one(\".product-price\").get_text(strip=True)\n        items.append({\"name\": name, \"price\": price})\n    return items\n\ndef save_to_csv(items: list, path: str):\n    with open(path, \"w\", newline=\"\", encoding=\"utf-8-sig\") as f:\n        writer = csv.DictWriter(f, fieldnames=[\"name\", \"price\"])\n        writer.writeheader()\n        writer.writerows(items)\n\nif __name__ == \"__main__\":\n    items = crawl_price_list(TARGET_URL)\n    save_to_csv(items, f\"price_report_{date.today()}.csv\")\n    print(f\"{len(items)}개 상품 가격 정보를 수집했습니다.\")",
+   prompts:[
+     {step:'STEP 1 · 크롤링 대상 정의',text:"## Role\n너는 웹 크롤링 설계 전문가야.\n\n## Instructions\n1. 크롤링할 대상 페이지(URL)와 수집하고 싶은 정보(상품명, 가격 등)를 정의해줘.\n2. 해당 페이지의 HTML 구조를 분석해서 각 정보가 담긴 CSS 선택자(selector)를 찾아줘.\n3. 페이지네이션이나 로그인이 필요한 페이지인지 확인해줘.\n\n## Output Format\n- 대상 URL: ...\n- 수집 항목별 선택자: ...\n- 유의사항: ..."},
+     {step:'STEP 2 · 크롤링 스크립트 작성',text:"## Role\n너는 데이터 자동화 엔지니어야.\n\n## Context\n- 위에서 정의한 대상 URL과 선택자를 사용한다.\n- 매일 1회 실행되어 가격 변동을 추적하는 용도이다.\n\n## Instructions\n1. requests와 BeautifulSoup을 사용해 페이지를 크롤링하는 Python 함수를 작성해줘.\n2. 수집한 데이터를 CSV 파일로 저장하는 코드까지 포함해줘.\n3. 요청 실패나 페이지 구조 변경에 대비한 예외처리를 추가해줘.\n\n## Output Format\n실행 가능한 Python 코드 (주석 포함)"}
+   ]},
+ {id:'t8',title:'회의 일정 조율 어시스턴트',desc:'참석자 일정 텍스트를 넣으면 가능한 회의 시간대를 자동 추천합니다.',type:'result',cat:'예약',job:'공통',tags:['일정관리','노코드'],author:'배지훈',dept:'경영지원팀',likes:45,fusion:4,share:21,comments:6,uses:88,date:'2026.06.10',resultType:'노코드 툴',link:'https://internal.playground/tools/scheduler',inType:'텍스트',outType:'일정'},
+ {id:'t9',title:'서비스 VoC 원본 데이터 수집기',desc:'고객센터 채널에 쌓인 VoC(고객의 소리)를 링크만 넣으면 원본 텍스트로 자동 수집해줍니다.',type:'result',cat:'고객대응',job:'CS',tags:['VoC','수집'],author:'최지우',dept:'고객경험팀',likes:140,fusion:8,share:40,comments:0,uses:95,date:'2026.07.10',resultType:'노코드 툴',link:'https://internal.playground/tools/voc-collector',inType:'링크',outType:'텍스트'},
+ {id:'t10',title:'VoC 데이터 유형별 자동 분류 스크립트',desc:'엑셀로 정리된 VoC 데이터를 유형별로 자동 분류해 CSV 파일로 저장해줍니다.',type:'both',bothKind:'script',cat:'데이터분석',job:'CS',tags:['VoC','자동화'],author:'최지우',dept:'고객경험팀',likes:120,fusion:6,share:28,comments:0,uses:70,date:'2026.07.11',ai:'claude',inType:'엑셀',outType:'CSV',
+   scriptLang:'python',
+   scriptCode:"import pandas as pd\n\nCATEGORY_RULES = {\n    \"배송\": [\"배송\", \"택배\", \"도착\"],\n    \"품질\": [\"불량\", \"파손\", \"품질\"],\n    \"환불\": [\"환불\", \"취소\", \"반품\"],\n}\n\ndef classify_voc(text: str) -> str:\n    for category, keywords in CATEGORY_RULES.items():\n        if any(k in text for k in keywords):\n            return category\n    return \"기타\"\n\ndef classify_voc_file(excel_path: str, out_path: str):\n    \"\"\"엑셀의 VoC 원문을 읽어 유형을 분류하고 CSV로 저장한다.\"\"\"\n    df = pd.read_excel(excel_path)\n    df[\"category\"] = df[\"content\"].apply(classify_voc)\n    df.to_csv(out_path, index=False, encoding=\"utf-8-sig\")\n    return df[\"category\"].value_counts()\n\nif __name__ == \"__main__\":\n    counts = classify_voc_file(\"voc_raw.xlsx\", \"voc_classified.csv\")\n    print(counts)",
+   prompts:[
+     {step:'STEP 1 · 분류 기준 정의',text:"## Role\n너는 VoC 분석 전문가야.\n\n## Instructions\n1. VoC 데이터를 [배송/품질/환불/기타] 4가지 유형으로 정의해줘.\n2. 각 유형을 판단할 수 있는 키워드를 3~5개씩 제시해줘.\n\n## Output Format\n### [유형명]\n- 키워드: ..."},
+     {step:'STEP 2 · 분류 스크립트 작성',text:"## Role\n너는 데이터 자동화 엔지니어야.\n\n## Context\n- 입력: 엑셀 파일 (컬럼: content)\n- 위에서 정의한 키워드 규칙을 사용한다.\n\n## Instructions\n1. pandas로 엑셀을 읽고, 키워드 매칭으로 유형을 분류하는 함수를 작성해줘.\n2. 분류 결과를 CSV 파일로 저장하는 코드까지 포함해줘.\n3. 유형별 건수 요약도 출력해줘.\n\n## Output Format\n실행 가능한 Python 코드 (주석 포함)"}
+   ]},
+ {id:'t11',title:'담당자 처리 요청 메일 자동 작성',desc:'분류된 VoC 엑셀 데이터를 넣으면 담당자에게 보낼 처리 요청 메일 초안을 자동으로 작성해줍니다.',type:'result',cat:'메일',job:'CS',tags:['메일','VoC'],author:'최지우',dept:'고객경험팀',likes:100,fusion:5,share:22,comments:0,uses:55,date:'2026.07.12',resultType:'Gemini Gems',link:'https://gemini.google.com/gems/voc-mail',inType:'엑셀',outType:'텍스트'},
+];
+
+const CONVERTERS = [
+ {id:'c1',title:'엑셀 → 마크다운 변환',inType:'엑셀',outType:'마크다운'},
+ {id:'c2',title:'엑셀 → 자연어 변환',inType:'엑셀',outType:'텍스트'},
+ {id:'c3',title:'오디오 → 텍스트 변환',inType:'오디오',outType:'텍스트'},
+ {id:'c4',title:'문서 → 텍스트 변환',inType:'문서',outType:'텍스트'},
+ {id:'c5',title:'이미지 → 텍스트 변환(OCR)',inType:'이미지',outType:'텍스트'},
+ {id:'c6',title:'텍스트 → 엑셀 변환',inType:'텍스트',outType:'엑셀'},
+ {id:'c7',title:'CSV → 엑셀 변환',inType:'CSV',outType:'엑셀'},
+];
+
+const NEWS = [
+ {title:'프롬프트 엔지니어링이란? 5분 요약',cat:'AX 가이드',color1:'#2563EB',color2:'#38BDF8'},
+ {title:'AI를 더 잘 활용하는 3가지 습관',cat:'AX 팁',color1:'#6366F1',color2:'#22D3EE'},
+ {title:'이달의 AX 우수 사례 인터뷰',cat:'인터뷰',color1:'#0B2545',color2:'#2563EB'},
+ {title:'MCP, 실무에 이렇게 씁니다',cat:'AX 가이드',color1:'#4F46E5',color2:'#38BDF8'},
+];
+
+const RANK_PEOPLE = [
+ {name:'윤소미',dept:'AI혁신팀',score:612,visits:120,reg:14,use:88,cmt:40,like:96,fusion:9},
+ {name:'한도현',dept:'플랫폼개발팀',score:588,visits:110,reg:11,use:95,cmt:35,like:88,fusion:12},
+ {name:'정하늘',dept:'커뮤니케이션팀',score:544,visits:98,reg:9,use:80,cmt:44,like:101,fusion:19},
+ {name:'최지우',dept:'고객경험팀',score:501,visits:90,reg:8,use:77,cmt:31,like:70,fusion:7},
+ {name:'박도윤',dept:'경영지원팀',score:470,visits:86,reg:7,use:70,cmt:22,like:64,fusion:14},
+ {name:'이서연',dept:'전략기획팀',score:452,visits:82,reg:6,use:68,cmt:19,like:58,fusion:9},
+ {name:'김민준',dept:'AI혁신팀',score:320,visits:58,reg:5,use:23,cmt:12,like:41,fusion:5},
+ {name:'배지훈',dept:'경영지원팀',score:298,visits:52,reg:3,use:40,cmt:9,like:33,fusion:4},
+];
+const REG_CATEGORY_BASE = ['문서 작업','자동화','회의','데이터분석','고객대응','커뮤니케이션','개발','크롤링','디자인','UI/UX','엑셀','리서치','요약','메일','메일작성','예약','전자결재','메세지','추출','수집','일정','우선순위','리스트','VoC'];
+const RANK_DEPTS = [
+ {name:'AI혁신팀',score:468},{name:'커뮤니케이션팀',score:452},{name:'플랫폼개발팀',score:441},
+ {name:'경영지원팀',score:398},{name:'고객경험팀',score:375},{name:'전략기획팀',score:356},
+];
+
+/* mutable app state */
+const S = {
+  currentTool:null,
+  activeDetailTab:'about',
+  favorites:new Set(['t5','t6','t7']),
+  myFusions:[
+    {id:'f1',name:'조간 뉴스 → 카드뉴스 자동화',nodes:[TOOLS[0],TOOLS[4]]}
+  ],
+  toolComments:{
+    t1:[{name:'박도윤',time:'2일 전',text:'매일 아침 이걸로 브리핑 준비해요. 정말 유용합니다!'}],
+    t2:[{name:'최지우',time:'1일 전',text:'회의 참석 못했을 때 이 노트만 봐도 흐름이 이해돼요.'}],
+    t5:[
+      {name:'이서연',time:'3일 전',text:'카드뉴스 템플릿이 깔끔해서 뉴스레터 만들 때마다 잘 쓰고 있어요!'},
+      {name:'한도현',time:'5일 전',text:'텍스트만 넣으면 알아서 레이아웃 잡아주니까 시간이 확 줄었어요.'},
+      {name:'배지훈',time:'1주 전',text:'폰트 크기 조절 옵션이 있으면 더 좋을 것 같아요.'},
+      {name:'최지우',time:'2주 전',text:'고객 대상 공지에도 활용했는데 반응이 좋았습니다.'},
+    ],
+    t6:[
+      {name:'김민준',time:'2일 전',text:'diff 형식으로 제안해주는 부분이 리뷰 시간을 많이 줄여줘요.'},
+      {name:'정하늘',time:'4일 전',text:'컨벤션 체크가 꽤 꼼꼼해서 신입 온보딩할 때도 유용했어요.'},
+      {name:'윤소미',time:'6일 전',text:'예외처리 누락까지 잡아주는 건 예상 못했는데 좋네요.'},
+      {name:'박도윤',time:'1주 전',text:'긴 파일은 나눠서 넣어야 정확도가 올라가는 것 같아요.'},
+      {name:'이서연',time:'2주 전',text:'팀 컨벤션 문서랑 같이 쓰니까 훨씬 정확해졌어요.'},
+    ],
+    t7:[
+      {name:'한도현',time:'1일 전',text:'가격 변동 감지가 정확해서 매일 아침 체크리스트로 쓰고 있어요.'},
+      {name:'최지우',time:'3일 전',text:'선택자가 사이트 개편되면 깨질 수 있으니 주기적으로 점검이 필요하더라구요.'},
+      {name:'배지훈',time:'5일 전',text:'CSV로 바로 떨어지니까 엑셀에서 후처리하기 편해요.'},
+    ],
+  },
+  toolQna:{
+    t3:[{name:'정하늘',time:'3일 전',q:'큰 파일(10만 행 이상)도 잘 작동하나요?',a:'5만 행까지 테스트했고, 그 이상은 시트를 나눠서 넣는 걸 추천드려요.'}],
+  },
+  registerStep:1,
+  registerData:{type:null,link:'',resultType:'NotebookLM',resultTypeCustom:'',uploadedFiles:[],steps:[{ai:'claude',text:'',needsCustom:false}],title:'',intro:'',inputType:'',outputType:'',scope:'전체공개',job:'기획',categories:[],customCategories:[]},
+  fusionNodes:[],
+  search:'', storeSearch:'', storeSort:'popular', storeCat:'전체', storeJob:'전체',
+  rankTab:'employee', rankMetric:'종합(AXP)',
+  myTasks:[
+    {id:'task1', title:'조간 AI 뉴스 브리핑', steps:['AI 관련 뉴스 검색','핵심 내용 요약','보고서 형식으로 정리'], stepCategories:[['리서치'],['요약','회의'],['문서 작업','자동화']]},
+    {id:'task3', title:'담당자에게 VOC 처리 요청 메일 보내기', steps:['업무 포털에 접속해서 VOC 데이터 수집','VOC를 처리 유형에 따라 분류','각 유형별 담당자에게 처리 요청 메일 작성','메일 전송'], stepCategories:[['고객대응','수집'],['데이터분석','자동화'],['메일','VoC'],['메세지']]},
+    {id:'task4', title:'투두 리스트 작성', steps:['메일 확인','메일 기반으로 할일 작성'], stepCategories:[['크롤링','메일작성'],['요약','리스트']]},
+  ],
+  storeSelectedTaskId:null,
+  storeRecommendCollapsed:false,
+  fusionSelectedTaskId:null,
+  fusionRun:null,
+  fusionPaletteSearch:'', fusionPaletteCat:'전체', fusionPaletteJob:'전체',
+  taskDraft:null,
+  promptEditText:{},
+  codeRun:{running:false, ran:false, uploadedFiles:[]},
+};
+
+/* =========================================================================
+   HELPERS
+========================================================================= */
+function toast(msg){
+  const wrap=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.innerHTML=ICONS.check+`<span>${msg}</span>`;
+  wrap.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='.3s';setTimeout(()=>el.remove(),300);},2200);
+}
+function badgeHtml(type){
+  if(type==='result') return `<span class="badge result">결과공유</span>`;
+  if(type==='method') return `<span class="badge method">방법공유</span>`;
+  return `<span class="badge both">결과·방법공유</span>`;
+}
+function aiTagHtml(ai){
+  if(ai==='gemini') return `<span class="ai-tag gemini">✦ Gemini 활용</span>`;
+  return `<span class="ai-tag claude">✦ Claude 활용</span>`;
+}
+/* 어떤 생성형 AI(혹은 자산 유형)로 만들었는지 표시 */
+function aiUsedTagHtml(t){
+  if(t.ai) return aiTagHtml(t.ai);
+  if(t.resultType){
+    const map={'NotebookLM':{icon:'📒',cls:'notebooklm'},'Gemini Gems':{icon:'✦',cls:'gemini'},'노코드 툴':{icon:'🧩',cls:'nocode'}};
+    const m = map[t.resultType] || {icon:'🔧',cls:'nocode'};
+    return `<span class="ai-tag ${m.cls}">${m.icon} ${t.resultType} 활용</span>`;
+  }
+  return '';
+}
+/* 방법(프롬프트)이 있는 툴의 경우, 원하는 생성형 AI로 바로 이동할 수 있는 버튼 카드 */
+function aiConnectCardHtml(t){
+  const meta = {
+    gemini:{label:'Gemini', icon:'G', cls:'gemini'},
+    claude:{label:'Claude', icon:'C', cls:'claude'},
+  };
+  const order = t.ai==='claude' ? ['claude','gemini'] : ['gemini','claude'];
+  return `
+  <div class="card ai-connect-card">
+    <div class="ai-connect-title">${ICONS.bulb} 이 방법, 바로 시작하기</div>
+    ${order.map(k=>`
+      <button class="ai-connect-btn ${meta[k].cls}" onclick="toast('${meta[k].label}로 이동합니다. (목업)')">
+        <span class="ai-connect-icon ${meta[k].cls}">${meta[k].icon}</span>
+        <span class="ai-connect-label">${meta[k].label}에서 열기</span>
+        ${k===t.ai?'<span class="ai-connect-badge">사용된 AI</span>':''}
+      </button>`).join('')}
+  </div>`;
+}
+/* 작성자의 이번 달 사내 랭킹 (1~3등은 금/은/동 이모지) */
+function authorRankInfo(name){
+  const sorted=[...RANK_PEOPLE].sort((a,b)=>b.score-a.score);
+  const idx=sorted.findIndex(p=>p.name===name);
+  if(idx<0) return null;
+  const rank=idx+1;
+  const medal = rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':null;
+  return {rank, medal, person:sorted[idx]};
+}
+function copyText(text,msg){
+  const ta=document.createElement('textarea');
+  ta.value=text; document.body.appendChild(ta); ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);
+  toast(msg||'복사되었습니다.');
+}
+function toolCardHtml(t){
+  return `
+  <div class="tool-card" onclick="openDetail('${t.id}')">
+    <button class="card-share-btn" onclick="event.stopPropagation();shareLink('${t.id}')" title="공유">${ICONS.share}</button>
+    ${badgeHtml(t.type)}
+    <p class="tool-card-title">${t.title}</p>
+    <p class="tool-card-desc">${t.desc}</p>
+    <div class="tool-tags">${[...new Set([t.cat, t.job])].map(v=>`<span class="tag">${v}</span>`).join('')}</div>
+    <div class="tool-card-foot">
+      <span class="tool-card-author"><span class="avatar sm">${t.author[0]}</span>${t.author}</span>
+      <div class="tool-card-stats">
+        <span class="stat-inline"><span class="${S.favorites.has(t.id)?'star-fav-icon':''}">${ICONS.star(S.favorites.has(t.id))}</span>${t.likes}</span>
+        <span class="stat-inline">${ICONS.fusion}${t.fusion}</span>
+        <span class="stat-inline">${ICONS.share}${t.share}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================================
+   NAVIGATION
+========================================================================= */
+function go(view,arg){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.querySelectorAll('.nav-menu button').forEach(b=>b.classList.remove('active'));
+  const navBtn=document.querySelector(`.nav-menu button[data-nav="${view}"]`);
+  if(navBtn) navBtn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(view==='home') renderHome();
+  if(view==='store') renderStore();
+  if(view==='mypage'){ S.myTab='favorites'; renderMypage(); }
+  if(view==='ranking') renderRanking();
+  if(view==='register'){ S.registerStep=1; S.registerData={type:null,link:'',resultType:'NotebookLM',resultTypeCustom:'',uploadedFiles:[],steps:[{ai:'claude',text:''}],title:'',intro:'',inputType:'',outputType:'',scope:'전체공개',job:'기획',categories:[],customCategories:[]}; renderRegister(); }
+  if(view==='fusion') renderFusion();
+  if(view==='resultuse') renderResultUse();
+  if(view==='coderun') renderCodeRun();
+  if(view==='detail' && arg) openDetail(arg,true);
+}
+function openDetail(id,skipPush){
+  S.currentTool=TOOLS.find(t=>t.id===id);
+  S.activeDetailTab='about';
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-detail').classList.add('active');
+  document.querySelectorAll('.nav-menu button').forEach(b=>b.classList.remove('active'));
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderDetail();
+}
+
+/* =========================================================================
+   RENDER: AXP JOURNEY — 하나의 신비로운 산을 5개 레벨로 나누어 등반 (signature element)
+========================================================================= */
+function starsSvg(w,h,seed){
+  let s='';
+  for(let i=0;i<16;i++){ const x=((i*37)+seed*13)%w, y=((i*53)+seed*7)%h; s+=`<circle cx="${x}" cy="${y}" r="${i%3===0?1.3:0.7}" fill="#fff" opacity="${0.2+((i%5)/12)}"/>`; }
+  return s;
+}
+/* Journey overview strip: 5 checkpoint icons on the SAME mountain, connected by a line */
+function journeyStripHtml(axp){
+  const idx = stageOf(axp);
+  return `<div class="journey-strip">
+    ${STAGES.map((s,i)=>`
+      <div class="journey-node ${i<idx?'done':''} ${i===idx?'current':''}" title="${s.name}">
+        <div class="journey-icon-badge">${stageIconSvg(i)}</div>
+      </div>
+      ${i<STAGES.length-1?`<div class="journey-line ${i<idx?'done':''}"></div>`:''}
+    `).join('')}
+  </div>`;
+}
+/* Hero scene: one continuous fantasy mountain (dusk sky, layered peaks, glowing summit spire,
+   pine forest at the base) with a winding trail and 5 checkpoints. The rider marker moves
+   further up the SAME mountain as AXP grows — this is one climb split into 5 levels,
+   not five different scenes. */
+function heroSceneSvg(axp, large, uid){
+  const idx = stageOf(axp);
+  const stage = STAGES[idx];
+  const within = Math.min(1, (axp - stage.min) / (stage.target - stage.min));
+  const t = (idx + within) / STAGES.length; // overall progress 0..1 up the whole mountain
+  const complete = t >= 0.999;
+  const w = large ? 560 : 260, h = large ? 200 : 140;
+  const gid = (n)=>`${n}-${uid}`;
+
+  // trail control points, base (bottom-left) to summit apex, as fractions of w/h
+  const raw = [
+    {x:0.06,y:0.94},{x:0.20,y:0.78},{x:0.34,y:0.86},
+    {x:0.46,y:0.62},{x:0.55,y:0.70},{x:0.635,y:0.15}
+  ];
+  const pts = raw.map(p=>({x:p.x*w,y:p.y*h}));
+  function pointAt(f){
+    const segs = pts.length-1, s = f*segs, i = Math.min(segs-1, Math.floor(s)), lf = s-i;
+    const a=pts[i], b=pts[i+1];
+    return {x:a.x+(b.x-a.x)*lf, y:a.y+(b.y-a.y)*lf};
+  }
+  const rider = pointAt(t);
+  let pathD = `M${pts[0].x},${pts[0].y}`;
+  for(let i=1;i<pts.length;i++) pathD += ` L${pts[i].x},${pts[i].y}`;
+
+  let checkpoints='';
+  for(let i=0;i<5;i++){
+    const cp = pointAt((i+1)/5);
+    const isDone = i < idx;
+    const isCurrent = i === idx;
+    const fill = isDone ? '#7DD3FC' : (isCurrent ? '#FFFFFF' : 'rgba(255,255,255,.35)');
+    checkpoints += `<circle cx="${cp.x}" cy="${cp.y}" r="${isCurrent?5.5:4}" fill="${fill}" stroke="#12122b" stroke-width="1.2"/>`;
+  }
+
+  const forest = Array.from({length:9}).map((_,i)=>{
+    const x=(i*0.115+0.015)*w, th=h*(0.07+((i%3)*0.018));
+    return `<path d="M${x},${h} l${th*0.5},${-th*1.6} l${th*0.5},${th*1.6}Z" fill="#0C1A16" opacity="0.92"/>`;
+  }).join('');
+
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${large?190:130}" preserveAspectRatio="none" style="border-radius:12px;overflow:hidden;">
+    <defs>
+      <linearGradient id="${gid('sky')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#171233"/>
+        <stop offset="42%" stop-color="#4A3B6B"/>
+        <stop offset="75%" stop-color="#C97A45"/>
+        <stop offset="100%" stop-color="#F2B663"/>
+      </linearGradient>
+      <linearGradient id="${gid('glow')}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#BFE8FF" stop-opacity="0.95"/>
+        <stop offset="100%" stop-color="#BFE8FF" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect width="${w}" height="${h}" fill="url(#${gid('sky')})"/>
+    ${starsSvg(w,h*0.45,3)}
+    <path d="M0,${0.62*h} L${0.12*w},${0.42*h} L${0.24*w},${0.56*h} L${0.36*w},${0.32*h} L${0.5*w},${0.5*h} L${0.62*w},${0.2*h} L${0.78*w},${0.46*h} L${0.9*w},${0.3*h} L${w},${0.5*h} L${w},${h} L0,${h} Z" fill="#5B4B82" opacity="0.5"/>
+    <path d="M0,${0.78*h} L${0.14*w},${0.5*h} L${0.28*w},${0.68*h} L${0.4*w},${0.36*h} L${0.5*w},${0.6*h} L${0.635*w},${0.13*h} L${0.74*w},${0.5*h} L${0.86*w},${0.34*h} L${w},${0.6*h} L${w},${h} L0,${h} Z" fill="#2E2657" opacity="0.85"/>
+    <path d="M0,${0.9*h} L${0.16*w},${0.6*h} L${0.3*w},${0.78*h} L${0.44*w},${0.4*h} L${0.52*w},${0.58*h} L${0.635*w},${0.09*h} L${0.72*w},${0.44*h} L${0.84*w},${0.28*h} L${w},${0.52*h} L${w},${h} L0,${h} Z" fill="#181235"/>
+    <path d="M${0.598*w},${0.16*h} L${0.635*w},${0.09*h} L${0.665*w},${0.17*h} L${0.635*w},${0.14*h}Z" fill="#E9F3FF" opacity="0.92"/>
+    <path d="M${0.41*w},${0.44*h} L${0.44*w},${0.4*h} L${0.47*w},${0.45*h}Z" fill="#E9F3FF" opacity="0.8"/>
+    <path d="M${0.81*w},${0.31*h} L${0.84*w},${0.28*h} L${0.87*w},${0.33*h}Z" fill="#E9F3FF" opacity="0.8"/>
+    <rect x="${0.635*w-2.5}" y="0" width="5" height="${0.15*h}" fill="url(#${gid('glow')})"/>
+    <circle cx="${0.635*w}" cy="${0.09*h}" r="4" fill="#DFF3FF"><animate attributeName="r" values="3;5.5;3" dur="2.4s" repeatCount="indefinite"/></circle>
+    ${forest}
+    <path d="${pathD}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.4" stroke-dasharray="3 4"/>
+    ${checkpoints}
+    <g transform="translate(${rider.x},${rider.y})" onclick="showQuestTooltip(event)" style="cursor:pointer;">
+      <title>나의 위치</title>
+      <circle r="16" fill="transparent"/>
+      <circle r="10" fill="none" stroke="#7DD3FC" stroke-width="1.5" opacity=".6"><animate attributeName="r" values="8;13;8" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2s" repeatCount="indefinite"/></circle>
+      <circle r="5" fill="#FDE68A" stroke="#12122b" stroke-width="1"/>
+      <rect x="-3.5" y="4" width="7" height="9" rx="2.5" fill="#38BDF8" stroke="#12122b" stroke-width="0.8"/>
+    </g>
+    ${complete?`<text x="${0.635*w}" y="${0.055*h}" text-anchor="middle" font-size="9" fill="#FDE68A" font-weight="700">정상 정복 완료 🎉</text>`:''}
+  </svg>`;
+}
+function axpVisualHtml(axp, large, uid){
+  return `${journeyStripHtml(axp)}<div class="mountain-wrap">${heroSceneSvg(axp,large,uid)}</div>`;
+}
+function axpInfoModal(){
+  const lvl = stageOf(USER.axp);
+  let rows = STAGES.map((s,i)=>`
+    <div class="stage-row ${i===lvl?'is-current':''}" ${i===lvl?'onclick="showRemainingQuests()" style="cursor:pointer;"':''}>
+      <div class="stage-icon-chip ${i===lvl?'current':''}">${stageIconSvg(i)}</div>
+      <div style="flex:1;">
+        <div class="stage-name">Lv.${i+1} · ${s.name} <span style="color:var(--text-400);font-weight:600;">(${s.target} AXP)</span> ${i===lvl?'<span style=\"color:#4F46E5;font-weight:800;\">· 📍 나의 위치</span>':(i<lvl?'<span style=\"color:var(--success);font-weight:800;\">· 완료</span>':'')}</div>
+        <div class="stage-focus">${s.focus}</div>
+        <div class="stage-range">${s.min} ~ ${s.target} AXP</div>
+        <ul class="stage-req-list">
+          ${s.requirements.map(r=>`<li>${r}</li>`).join('')}
+        </ul>
+        ${i===lvl?`<button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="event.stopPropagation();showRemainingQuests()">남은 퀘스트 확인하기</button>`:''}
+      </div>
+    </div>`).join('');
+  openModal(`
+    <div class="modal-head"><span class="modal-title">${mapIconSvg()} AXP 등반 지도</span><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12.5px;color:var(--text-600);margin:-6px 0 14px;">정상까지 거쳐야 하는 5개 단계와 각 단계를 완료하기 위한 조건이에요. 📍로 표시된 곳이 나의 현재 위치예요. AX 툴 등록, 활용, 댓글, 즐겨찾기 등 활동을 통해 AXP를 얻습니다.</p>
+    ${rows}
+  `);
+}
+/* 나의 위치(현재 단계)를 클릭하면 남은 퀘스트(완료 조건별 진행 현황)를 보여준다 */
+function parseRequirementText(reqText){
+  const m = reqText.match(/(\d+)\s*건\s*$/);
+  if(!m) return {label:reqText, target:null};
+  return {label:reqText.slice(0, m.index).trim(), target:parseInt(m[1])};
+}
+function currentValueForLabel(label){
+  if(label.includes('업무 등록')) return S.myTasks.length;
+  if(label.includes('즐겨찾기')) return S.favorites.size;
+  if(label.includes('QnA')) return 2;
+  if(label.includes('공유')) return 6;
+  if(label.includes('댓글')) return USER.comments;
+  if(label.includes('AX 융합')) return S.myFusions.length;
+  if(label.includes('AX 툴 등록')) return USER.registered;
+  if(label.includes('AX 툴 사용') || label.includes('AX 툴 활용')) return USER.used;
+  return 0;
+}
+/* 현재 단계 기준 남은 퀘스트 데이터 계산 (모달/인라인 카드 공용) */
+function getCurrentQuestData(){
+  const idx = stageOf(USER.axp);
+  const s = STAGES[idx];
+  const remainingAxp = Math.max(0, s.target - USER.axp);
+  const items = s.requirements.map(r=>{
+    const parsed = parseRequirementText(r);
+    if(parsed.target===null) return {label:parsed.label, done:true, boolean:true};
+    const current = Math.min(parsed.target, currentValueForLabel(parsed.label));
+    return {label:parsed.label, target:parsed.target, current, done: current>=parsed.target};
+  });
+  const remainCount = items.filter(it=>!it.done).length;
+  return {idx, stage:s, remainingAxp, items, remainCount};
+}
+function questListHtml(items){
+  return `<div class="quest-list">
+    ${items.map(it=>`
+      <div class="quest-item ${it.done?'done':''}">
+        <span class="quest-check ${it.done?'done':''}">${it.done?ICONS.check:''}</span>
+        <span class="quest-label">${it.label}</span>
+        ${it.boolean?(it.done?'<span class="quest-progress">완료</span>':''):`<span class="quest-progress">${it.current}/${it.target}건</span>`}
+      </div>`).join('')}
+  </div>`;
+}
+/* 산 위 반짝이는 '나의 위치' 마커를 클릭하면 팝업 대신 마커 바로 위에 작은 툴팁만 띄운다 */
+function ensureQuestTooltipEl(){
+  let el = document.getElementById('questTooltip');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'questTooltip';
+    el.className = 'quest-tooltip';
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function hideQuestTooltip(){
+  const el = document.getElementById('questTooltip');
+  if(el) el.style.display = 'none';
+}
+function showQuestTooltip(evt){
+  evt.stopPropagation();
+  const {idx, stage, remainingAxp} = getCurrentQuestData();
+  const el = ensureQuestTooltipEl();
+  el.innerHTML = `<div class="quest-tooltip-stage">Lv.${idx+1} · ${stage.name}</div><div class="quest-tooltip-axp">다음 단계까지 ${remainingAxp} AXP 남음</div>`;
+  el.style.left = evt.clientX + 'px';
+  el.style.top = evt.clientY + 'px';
+  el.style.display = 'block';
+  setTimeout(()=>{ document.addEventListener('click', hideQuestTooltip, {once:true}); }, 0);
+}
+function showRemainingQuests(){
+  const {idx, stage:s, remainingAxp, items, remainCount} = getCurrentQuestData();
+  openModal(`
+    <div class="modal-head"><span class="modal-title">📍 나의 위치 · ${s.name}</span><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12.5px;color:var(--text-600);margin:-6px 0 14px;">현재 <b>Lv.${idx+1} · ${s.name}</b> (${s.focus}) 단계예요. 다음 단계까지 <b style="color:var(--indigo-600);">${remainingAxp} AXP</b> 남았어요.</p>
+    ${questListHtml(items)}
+    <p style="font-size:11.5px;color:var(--text-400);margin:14px 0 0;">${remainCount>0?`아직 ${remainCount}개 퀘스트가 남았어요. 조금만 더 힘내봐요! 💪`:'모든 조건을 달성했어요! 곧 다음 단계로 올라가요 🎉'}</p>
+    <button class="btn btn-outline btn-block" style="margin-top:14px;" onclick="axpInfoModal()">← 등반 지도로 돌아가기</button>
+  `);
+}
+
+/* =========================================================================
+   RENDER: HOME
+========================================================================= */
+function renderHome(){
+  const top3 = [...RANK_PEOPLE].sort((a,b)=>b.score-a.score).slice(0,3);
+  const popularTools = [...TOOLS].sort((a,b)=>b.likes-a.likes).slice(0,4);
+
+  document.getElementById('view-home').innerHTML = `
+    <div class="home-top">
+      <div class="mountain-large-card">
+        <div class="mountain-large-head">
+          <span class="mountain-large-title">${ICONS.flag} 나의 AXP 등반</span>
+          <button class="info-btn on-dark" onclick="axpInfoModal()" title="등반 지도 보기">${mapIconSvg()}</button>
+        </div>
+        ${axpVisualHtml(USER.axp,true,'home')}
+        <div class="axp-progress-label" style="color:#C9D6EE;">
+          <span class="axp-level-name" style="color:#7DD3FC;">Lv.${stageOf(USER.axp)+1} ${STAGES[stageOf(USER.axp)].name}</span>
+          <span>${USER.axp} / ${STAGES[stageOf(USER.axp)].target} AXP</span>
+        </div>
+      </div>
+      <div class="side-stack">
+        <div class="card" style="padding:14px 18px;">
+          <span class="section-title" style="font-size:12.5px;margin-bottom:8px;"><span class="dot"></span>나의 AX 퀘스트</span>
+          ${questListHtml(getCurrentQuestData().items)}
+        </div>
+        <div class="card rank-mini-card">
+          <div class="rank-mini-top"><span class="section-title"><span class="dot"></span>이번 달 AXP 랭킹 TOP 3</span><button class="btn btn-ghost btn-sm" style="padding:4px 2px;" onclick="go('ranking')">전체 순위 보기 ${ICONS.arrowRight}</button></div>
+          ${top3.map((p,i)=>`
+            <div class="rank-mini-item">
+              <span class="medal ${i===0?'g':i===1?'s':'b'}">${i+1}</span>
+              <span class="rmi-name">${p.name} <span style="color:var(--text-400);font-weight:500;">· ${p.dept}</span></span>
+              <span class="rmi-score">${p.score}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <span class="section-title" style="margin-bottom:0;"><span class="dot"></span>이번 달 최고 인기 AX 툴</span>
+      <button class="btn btn-ghost btn-sm" onclick="go('store')">전체보기 ${ICONS.arrowRight}</button>
+    </div>
+    <div class="tool-grid" style="margin-bottom:30px;">
+      ${popularTools.map(toolCardHtml).join('')}
+    </div>
+
+    <div class="section-title"><span class="dot"></span>회사 제공 생성형 AI 바로가기</div>
+    <div class="quicklaunch-row">
+      <a class="quicklaunch-tile" href="#" onclick="event.preventDefault();toast('Gemini로 이동합니다. (목업)')">
+        <div class="ql-icon gemini">G</div>
+        <div><div class="ql-name">Gemini</div><div class="ql-desc">사내 계정으로 바로 로그인</div></div>
+        <span class="ql-go">바로가기 ${ICONS.arrowRight}</span>
+      </a>
+      <a class="quicklaunch-tile" href="#" onclick="event.preventDefault();toast('Claude로 이동합니다. (목업)')">
+        <div class="ql-icon claude">C</div>
+        <div><div class="ql-name">Claude</div><div class="ql-desc">사내 계정으로 바로 로그인</div></div>
+        <span class="ql-go">바로가기 ${ICONS.arrowRight}</span>
+      </a>
+    </div>
+
+    <div class="section-title"><span class="dot"></span>AX 카드뉴스 &amp; 뉴스레터</div>
+    <div class="news-row">
+      ${NEWS.map(n=>`
+        <div class="news-card" onclick="toast('준비 중인 콘텐츠입니다.')">
+          <div class="news-thumb" style="background:linear-gradient(135deg,${n.color1},${n.color2});">${ICONS.newsIcon}</div>
+          <div class="news-card-body"><div class="news-card-cat">${n.cat}</div><div class="news-card-title">${n.title}</div></div>
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   RENDER: STORE
+========================================================================= */
+function selectStoreTask(id){ S.storeSelectedTaskId=id; renderStore(); }
+function toggleStoreRecommend(){ S.storeRecommendCollapsed=!S.storeRecommendCollapsed; renderStore(); }
+function renderStore(){
+  if(!S.storeSelectedTaskId || !S.myTasks.some(t=>t.id===S.storeSelectedTaskId)){
+    S.storeSelectedTaskId = S.myTasks[0] ? S.myTasks[0].id : null;
+  }
+  const primaryTask = S.myTasks.find(t=>t.id===S.storeSelectedTaskId);
+  const matched = TOOLS.filter(t=>t.cat==='문서 작업').slice(0,4);
+  let list = TOOLS.filter(t=>{
+    const q=(S.storeSearch||'').trim();
+    if(q && !(t.title.includes(q)||t.desc.includes(q)||t.tags.join(',').includes(q))) return false;
+    if(S.storeCat!=='전체' && t.cat!==S.storeCat) return false;
+    if(S.storeJob!=='전체' && t.job!==S.storeJob) return false;
+    return true;
+  });
+  list = S.storeSort==='popular' ? [...list].sort((a,b)=>b.likes-a.likes) : [...list].sort((a,b)=> new Date(b.date)-new Date(a.date));
+  list = list.slice(0,8);
+  const cats=['전체',...new Set(TOOLS.map(t=>t.cat))];
+  const jobs=['전체',...new Set(TOOLS.map(t=>t.job))];
+
+  const stepTools = primaryTask ? matchToolsForTaskByCategory(primaryTask, list) : [];
+  const processFlowHtml = primaryTask ? `
+    <div class="process-flow">
+      ${primaryTask.steps.map((s,i)=>{
+        const tool = stepTools[i];
+        const cat = (primaryTask.stepCategories||[])[i];
+        return `
+        <div class="process-step-col">
+          <div class="process-step-label"><span class="tsc-num">${i+1}</span>${s}${cat?`<span class="process-step-cat">${cat}</span>`:''}</div>
+          ${tool ? toolCardHtml(tool) : ''}
+        </div>
+        ${i<primaryTask.steps.length-1 ? `<div class="process-arrow">${ICONS.arrowRight}</div>` : ''}`;
+      }).join('')}
+    </div>
+    <div class="process-flow-note">&lsquo;${primaryTask.title}&rsquo; 업무 절차의 카테고리를 기준으로 추천되었습니다 · <a onclick="go('mypage')">업무 수정하기 →</a></div>
+  ` : `<div class="srs-grid">${matched.map(toolCardHtml).join('')}</div>`;
+
+  document.getElementById('view-store').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+      <div>
+        <div class="eyebrow">AX Tool Store</div>
+        <div style="font-size:22px;font-weight:800;">AX 툴 스토어</div>
+      </div>
+      <button class="btn btn-primary" onclick="go('register')">${ICONS.plus} AX 툴 등록하기</button>
+    </div>
+
+    <div class="store-recommend-strip">
+      <div class="srs-head">
+        <span class="srs-badge">MATCH</span>
+        <span class="srs-head-text">${USER.name}님의 업무에 활용할 수 있는 AX 툴을 확인해보세요</span>
+        <div class="srs-head-right">
+          ${S.myTasks.length>1 && !S.storeRecommendCollapsed ? `
+          <select class="filter-select srs-task-select" onchange="selectStoreTask(this.value)">
+            ${S.myTasks.map(mt=>`<option value="${mt.id}" ${mt.id===S.storeSelectedTaskId?'selected':''}>${mt.title}</option>`).join('')}
+          </select>` : ''}
+          <button class="srs-collapse-btn" onclick="toggleStoreRecommend()" title="${S.storeRecommendCollapsed?'펼치기':'접기'}">
+            ${S.storeRecommendCollapsed?'펼치기':'접기'} <span class="srs-collapse-chevron ${S.storeRecommendCollapsed?'collapsed':''}">${ICONS.arrowRight}</span>
+          </button>
+        </div>
+      </div>
+      ${S.storeRecommendCollapsed ? '' : processFlowHtml}
+    </div>
+
+    <div class="search-filter-bar">
+      <div class="search-input-wrap">
+        ${ICONS.search}
+        <input class="search-input" placeholder="툴 이름, 태그로 검색" value="${S.storeSearch||''}" oninput="S.storeSearch=this.value;renderStore()">
+      </div>
+      <select class="filter-select" onchange="S.storeCat=this.value;renderStore()">
+        ${cats.map(c=>`<option ${S.storeCat===c?'selected':''}>${c}</option>`).join('')}
+      </select>
+      <select class="filter-select" onchange="S.storeJob=this.value;renderStore()">
+        ${jobs.map(c=>`<option ${S.storeJob===c?'selected':''}>${c}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="pill-tabs">
+      <button class="pill-tab ${S.storeSort==='popular'?'active':''}" onclick="S.storeSort='popular';renderStore()">인기순</button>
+      <button class="pill-tab ${S.storeSort==='latest'?'active':''}" onclick="S.storeSort='latest';renderStore()">최신순</button>
+    </div>
+
+    <div class="tool-grid">
+      ${list.length? list.map(toolCardHtml).join('') : `<div class="empty-state" style="grid-column:1/-1;">검색 결과가 없습니다.</div>`}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   RENDER: DETAIL
+========================================================================= */
+function switchDetailTab(tab){ S.activeDetailTab=tab; renderDetail(); }
+function toggleFav(id){
+  const t = TOOLS.find(x=>x.id===id);
+  if(S.favorites.has(id)){
+    S.favorites.delete(id);
+    if(t) t.likes = Math.max(0, t.likes-1);
+    toast('즐겨찾기에서 제거했습니다.');
+  } else {
+    S.favorites.add(id);
+    if(t) t.likes += 1;
+    toast('즐겨찾기에 추가했습니다.');
+  }
+  renderDetail();
+}
+function shareLink(id){
+  const t = TOOLS.find(x=>x.id===id) || S.currentTool;
+  openModal(`
+    <div style="text-align:center;padding:6px 0 2px;">
+      <div class="share-messenger-icon">${ICONS.comment}</div>
+      <div style="font-size:15.5px;font-weight:800;margin:16px 0 8px;color:var(--navy-900);">다우오피스 메신저로 공유됩니다</div>
+      <p style="font-size:12.5px;color:var(--text-600);line-height:1.6;margin:0 0 20px;">${t?`<b>${t.title}</b>`:'선택하신 AX 툴'} 링크가 다우오피스 메신저의<br>대화방 공유 화면으로 전달됩니다.</p>
+      <button class="btn btn-primary btn-block" onclick="closeModal()">확인</button>
+    </div>
+  `);
+}
+function openResultUse(){
+  if(!S.currentTool) return;
+  go('resultuse');
+}
+function openMcpApply(t){
+  openModal(`
+    <div class="modal-head"><span class="modal-title">MCP 적용하기</span><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <p style="font-size:13px;color:var(--text-600);line-height:1.7;">
+      1. 아래 등록된 링크에서 MCP 서버 설정 파일을 다운로드합니다.<br>
+      2. Claude / Gemini 클라이언트의 설정(Settings → MCP Servers)에 등록합니다.<br>
+      3. 사내 SSO 계정으로 1회 인증 후 바로 사용할 수 있습니다.
+    </p>
+    <div class="link-share-box"><input readonly value="${t.link}"><button class="btn btn-outline btn-sm" onclick="copyText('${t.link}','링크가 복사되었습니다.')">복사</button></div>
+  `);
+}
+/* MCP/자동화 스크립트를 만들 때 사용한 실제 프롬프트를 보여준다 (탭으로 이동) */
+function openCreationPrompts(){
+  scrollToMethodSection();
+}
+function scrollToMethodSection(){
+  const el = document.getElementById('methodSection');
+  if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+/* ---------- Code runner (Colab-like) ---------- */
+function openCodeRun(){
+  if(!S.currentTool) return;
+  S.codeRun = {running:false, ran:false, uploadedFiles:[]};
+  go('coderun');
+}
+function crDragOver(e){ e.preventDefault(); document.getElementById('crUpload').classList.add('dragover'); }
+function crDragLeave(){ document.getElementById('crUpload').classList.remove('dragover'); }
+function crDrop(e){
+  e.preventDefault();
+  document.getElementById('crUpload').classList.remove('dragover');
+  const files = Array.from(e.dataTransfer.files || []);
+  files.forEach(f=>S.codeRun.uploadedFiles.push({name:f.name, size:f.size}));
+  if(files.length) toast(`${files.length}개 파일이 업로드되었습니다.`);
+  renderCodeRun();
+}
+function crFileInput(input){
+  const files = Array.from(input.files || []);
+  files.forEach(f=>S.codeRun.uploadedFiles.push({name:f.name, size:f.size}));
+  if(files.length) toast(`${files.length}개 파일이 업로드되었습니다.`);
+  renderCodeRun();
+}
+function crRun(){
+  if(S.codeRun.running) return;
+  S.codeRun.running = true;
+  renderCodeRun();
+  setTimeout(()=>{
+    S.codeRun.running = false;
+    S.codeRun.ran = true;
+    renderCodeRun();
+    toast('코드 실행이 완료되었습니다.');
+  }, 1600);
+}
+function crDownload(name){
+  toast(`${name} 다운로드를 시작합니다. (목업)`);
+}
+function togglePromptEdit(key, original){
+  if(original!==undefined){ S.promptEditText[key]=original; }
+  else{ delete S.promptEditText[key]; }
+  renderDetail();
+}
+function addComment(id){
+  const input=document.getElementById('commentInput');
+  if(!input.value.trim()) return;
+  S.toolComments[id]=S.toolComments[id]||[];
+  S.toolComments[id].unshift({name:USER.name,time:'방금 전',text:input.value.trim()});
+  input.value='';
+  renderDetail();
+  toast('댓글이 등록되었습니다.');
+}
+function addQna(id){
+  const input=document.getElementById('qnaInput');
+  if(!input.value.trim()) return;
+  S.toolQna[id]=S.toolQna[id]||[];
+  S.toolQna[id].unshift({name:USER.name,time:'방금 전',q:input.value.trim(),a:null});
+  input.value='';
+  renderDetail();
+  toast('질문이 등록되었습니다.');
+}
+function renderDetail(){
+  const t=S.currentTool; if(!t) return;
+  const comments = S.toolComments[t.id]||[];
+  const qnas = S.toolQna[t.id]||[];
+  const isFav = S.favorites.has(t.id);
+
+  let actionHtml='';
+  if(t.type==='result'){
+    actionHtml = `<button class="btn btn-primary" onclick="openResultUse()">바로 사용하기 ${ICONS.arrowRight}</button>`;
+  } else if(t.type==='method'){
+    actionHtml = '';
+  } else if(t.bothKind==='script'){
+    actionHtml = `<button class="btn btn-primary" onclick="openCodeRun()">코드 실행하기 ${ICONS.arrowRight}</button>`;
+  } else {
+    actionHtml = `<button class="btn btn-primary" onclick='openMcpApply(${JSON.stringify(t)})'>MCP 적용하기</button>`;
+  }
+
+  let methodTab='';
+  if(t.type==='method' || t.type==='both'){
+    methodTab = `
+      <div class="method-block">
+        <div class="method-block-head">${aiTagHtml(t.ai)}<span style="font-size:11.5px;color:var(--text-400);">총 ${t.prompts.length}단계 프롬프트</span></div>
+        ${t.prompts.map((p,i)=>{
+          const key=t.id+'_'+i;
+          const isEditing = S.promptEditText[key]!==undefined;
+          const safeText = p.text.replace(/`/g,"'");
+          return `
+          <div class="prompt-box">
+            <div class="prompt-step-label-row">
+              <span class="prompt-step-label" style="margin-bottom:0;">${p.step}</span>
+              ${p.needsCustom?`<span class="customize-badge">✏️ 나에게 맞게 수정이 필요해요</span>`:''}
+            </div>
+            ${isEditing
+              ? `<textarea id="editArea_${key}" class="prompt-edit-textarea">${S.promptEditText[key]}</textarea>
+                 <div class="prompt-actions-row">
+                   <button class="copy-btn" onclick="copyText(document.getElementById('editArea_${key}').value,'수정한 프롬프트가 복사되었습니다.')">복사</button>
+                   <button class="copy-btn" onclick="togglePromptEdit('${key}')">완료</button>
+                 </div>`
+              : `<p class="prompt-text">${p.text}</p>
+                 <div class="prompt-actions-row">
+                   ${p.needsCustom?`<button class="copy-btn" onclick="togglePromptEdit('${key}', \`${safeText}\`)">수정하기</button>`:''}
+                   <button class="copy-btn" onclick="copyText(\`${safeText}\`,'프롬프트가 복사되었습니다.')">복사</button>
+                 </div>`}
+          </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  let commentsHtml = `
+    <div class="card social-card">
+      <div class="social-card-head">댓글 ${comments.length}</div>
+      ${comments.length? comments.map(c=>`
+        <div class="comment-item">
+          <span class="avatar sm">${c.name[0]}</span>
+          <div class="comment-body">
+            <div class="comment-head"><span class="comment-name">${c.name}</span><span class="comment-time">${c.time}</span></div>
+            <div class="comment-text">${c.text}</div>
+          </div>
+        </div>`).join('') : `<div class="empty-state" style="padding:26px 10px;"><div class="empty-state-title">아직 댓글이 없습니다</div><div class="empty-state-desc">첫 댓글을 남겨보세요.</div></div>`}
+      <div class="input-row">
+        <input id="commentInput" placeholder="댓글을 입력하세요" onkeydown="if(event.key==='Enter')addComment('${t.id}')">
+        <button class="btn btn-primary btn-sm" onclick="addComment('${t.id}')">등록</button>
+      </div>
+    </div>`;
+
+  let qnaHtml = `
+    <div class="card social-card">
+      <div class="social-card-head">QnA ${qnas.length}</div>
+      ${qnas.length? qnas.map(q=>`
+        <div class="qna-item">
+          <span class="avatar sm">${q.name[0]}</span>
+          <div class="comment-body">
+            <div class="comment-head"><span class="qna-badge">Q</span><span class="comment-name">${q.name}</span><span class="comment-time">${q.time}</span></div>
+            <div class="comment-text">${q.q}</div>
+            ${q.a? `<div class="qna-answer"><b>A.</b> ${q.a}</div>` : `<div class="qna-answer" style="color:var(--text-400);">답변 대기 중입니다.</div>`}
+          </div>
+        </div>`).join('') : `<div class="empty-state" style="padding:26px 10px;"><div class="empty-state-title">등록된 질문이 없습니다</div><div class="empty-state-desc">작성자에게 궁금한 점을 물어보세요.</div></div>`}
+      <div class="input-row">
+        <input id="qnaInput" placeholder="궁금한 점을 질문해보세요" onkeydown="if(event.key==='Enter')addQna('${t.id}')">
+        <button class="btn btn-primary btn-sm" onclick="addQna('${t.id}')">질문하기</button>
+      </div>
+    </div>`;
+
+  const rankInfo = authorRankInfo(t.author);
+  const authorSideHtml = `
+    <div class="card author-side-card">
+      <div class="author-side-avatar-row"><span class="avatar lg">${t.author[0]}</span></div>
+      <div class="author-side-name">${t.author}</div>
+      <div class="author-side-dept">${t.dept}</div>
+      ${rankInfo ? `<div class="author-rank-chip ${rankInfo.medal?'medal':''}">${rankInfo.medal?rankInfo.medal+' ':''}사내 랭킹 ${rankInfo.rank}위</div>` : ''}
+      ${rankInfo ? `
+      <div class="author-side-stats">
+        <div class="author-side-stat"><span class="ass-num">${rankInfo.person.reg}</span><span class="ass-label">AX 등록</span></div>
+        <div class="author-side-stat"><span class="ass-num">${rankInfo.person.use}</span><span class="ass-label">AI 활용</span></div>
+        <div class="author-side-stat"><span class="ass-num">${rankInfo.person.like}</span><span class="ass-label">받은 즐겨찾기</span></div>
+      </div>` : ''}
+      <div class="author-side-date">${t.date} 등록</div>
+    </div>
+    ${(t.type==='method' || t.type==='both') ? aiConnectCardHtml(t) : ''}`;
+
+  const showMethodSection = t.type==='method' || t.type==='both';
+  const methodSectionLabel = t.bothKind==='script' ? '스크립트 생성 프롬프트' : (t.bothKind==='mcp' ? 'MCP 생성 프롬프트' : '방법 상세');
+  const subtypeTagHtml = t.bothKind==='mcp' ? `<span class="subtype-tag">🔌 MCP</span>` : (t.bothKind==='script' ? `<span class="subtype-tag">🖥️ 자동화 스크립트</span>` : '');
+
+  document.getElementById('view-detail').innerHTML = `
+    <button class="detail-back" onclick="go('store')">← 목록으로</button>
+    <div class="detail-layout">
+      <div>
+        <div class="detail-head">
+          <div class="detail-head-top">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${badgeHtml(t.type)}
+              ${subtypeTagHtml}
+              ${aiUsedTagHtml(t)}
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-icon ${isFav?'active':''}" onclick="toggleFav('${t.id}')" title="즐겨찾기">${ICONS.star(isFav)}</button>
+              <button class="btn-icon" onclick="shareLink('${t.id}')" title="공유">${ICONS.share}</button>
+            </div>
+          </div>
+          <div class="detail-title">${t.title}</div>
+          <div class="detail-stats-row">
+            <div class="dstat"><span class="dstat-num">${t.likes}</span><span class="dstat-label">즐겨찾기</span></div>
+            <div class="dstat"><span class="dstat-num">${t.fusion}</span><span class="dstat-label">융합</span></div>
+            <div class="dstat"><span class="dstat-num">${t.share}</span><span class="dstat-label">공유</span></div>
+          </div>
+          <div class="detail-tags-row">
+            ${[...new Set([t.cat, t.job, ...t.tags])].map(tag=>`<span class="tag">${tag}</span>`).join('')}
+          </div>
+          <p class="detail-desc">${t.desc}</p>
+          <p class="detail-meta-line">이 AX 자산은 <b>${t.cat}</b> 업무, <b>${t.job}</b> 직무에 활용하기 좋습니다. 입력 형태는 <b>${t.inType}</b>, 결과물은 <b>${t.outType}</b> 형태로 제공됩니다.</p>
+          <div class="detail-actions">${actionHtml}</div>
+        </div>
+
+        ${showMethodSection ? `
+        <div id="methodSection" class="method-section">
+          <div class="section-title"><span class="dot"></span>${methodSectionLabel}</div>
+          ${methodTab}
+        </div>` : ''}
+
+        <div class="social-grid">
+          ${commentsHtml}
+          ${qnaHtml}
+        </div>
+      </div>
+      <div class="detail-side-col">${authorSideHtml}</div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   RENDER: RESULT USE — "바로 사용하기"를 누르면 실제 이동한 것처럼 보이는 목업 화면
+========================================================================= */
+function resultUseAppContent(t){
+  if(t.resultType==='NotebookLM'){
+    return `
+      <div class="mock-app-shell">
+        <div class="mock-app-head">
+          <div class="mock-app-logo" style="background:linear-gradient(135deg,#4285F4,#34A853);">N</div>
+          <div><b style="font-size:15px;">${t.title}</b><div style="font-size:11.5px;color:var(--text-400);">NotebookLM 노트북</div></div>
+        </div>
+        <div class="mock-panel">
+          <div style="font-size:12px;font-weight:800;color:var(--text-600);margin-bottom:10px;">소스 (3)</div>
+          <div class="mock-source-item">🎙️ 회의 녹음본_0715.m4a</div>
+          <div class="mock-source-item">📄 지난 회의록_0708.pdf</div>
+          <div class="mock-source-item">📋 액션아이템 트래커.xlsx</div>
+        </div>
+        <div class="mock-panel">
+          <div style="font-size:12px;font-weight:800;color:var(--text-600);margin-bottom:10px;">자동 생성 요약</div>
+          <div class="mock-chat-bubble ai">이번 회의의 핵심 안건은 3가지입니다: ① Q3 캠페인 예산 승인 ② 신규 협력사 온보딩 일정 ③ 다음 스프린트 우선순위. 액션아이템은 총 5건이며, 담당자와 기한이 함께 정리되었습니다.</div>
+        </div>
+        <div class="mock-panel">
+          <div style="font-size:12px;font-weight:800;color:var(--text-600);margin-bottom:10px;">노트에게 질문하기</div>
+          <div class="mock-chat-bubble user">담당자별 액션아이템 정리해줘</div>
+          <div class="mock-chat-bubble ai">✔ 정하늘 — 캠페인 예산안 재작성 (~7/18)<br>✔ 박도윤 — 협력사 계약서 검토 (~7/17)<br>✔ 이서연 — 스프린트 백로그 업데이트 (~7/16)</div>
+        </div>
+      </div>`;
+  }
+  if(t.resultType==='Gemini Gems'){
+    return `
+      <div class="mock-app-shell">
+        <div class="mock-app-head">
+          <div class="mock-app-logo" style="background:linear-gradient(135deg,#4285F4,#9B72F8);">G</div>
+          <div><b style="font-size:15px;">${t.title}</b><div style="font-size:11.5px;color:var(--text-400);">Gemini Gems</div></div>
+        </div>
+        <div class="mock-panel">
+          <div class="mock-chat-bubble user">${t.desc}</div>
+          <div class="mock-chat-bubble ai">네! 요청하신 내용을 처리했어요. 아래 결과를 확인해주세요. 추가로 톤이나 형식을 조정하고 싶으시면 말씀해주세요 🙂</div>
+          <div class="mock-dl-row">
+            <span style="font-size:12.5px;font-weight:700;color:var(--navy-900);">📎 생성 결과.pdf</span>
+            <button class="btn btn-outline btn-sm" onclick="toast('다운로드가 시작됩니다. (목업)')">다운로드</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  // 노코드 툴
+  return `
+    <div class="mock-app-shell">
+      <div class="mock-app-head">
+        <div class="mock-app-logo" style="background:linear-gradient(135deg,var(--blue-600),var(--indigo-500));">⚙</div>
+        <div><b style="font-size:15px;">${t.title}</b><div style="font-size:11.5px;color:var(--text-400);">사내 노코드 툴</div></div>
+      </div>
+      <div class="mock-panel">
+        <div style="font-size:12px;font-weight:800;color:var(--text-600);margin-bottom:10px;">입력</div>
+        <div class="mock-source-item">📝 텍스트 입력창 — "${t.desc}"</div>
+      </div>
+      <div class="mock-panel">
+        <div style="font-size:12px;font-weight:800;color:var(--text-600);margin-bottom:10px;">생성 완료 ✅</div>
+        <div style="height:140px;border-radius:10px;background:linear-gradient(135deg,#EFF6FF,#E0F2FE);display:flex;align-items:center;justify-content:center;color:var(--blue-600);font-weight:700;font-size:13px;">미리보기</div>
+        <div class="mock-dl-row">
+          <span style="font-size:12.5px;font-weight:700;color:var(--navy-900);">📎 결과물.png</span>
+          <button class="btn btn-outline btn-sm" onclick="toast('다운로드가 시작됩니다. (목업)')">다운로드</button>
+        </div>
+      </div>
+    </div>`;
+}
+function renderResultUse(){
+  const t = S.currentTool; if(!t) return;
+  document.getElementById('view-resultuse').innerHTML = `
+    <button class="detail-back" onclick="openDetail('${t.id}')">← 상세 페이지로</button>
+    <div class="browser-mock">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">${ICONS.link} ${t.link || 'https://internal.playground/tools/' + t.id}</div>
+        <button class="btn btn-ghost btn-sm" onclick="openDetail('${t.id}')">✕ 닫기</button>
+      </div>
+      <div class="browser-content">${resultUseAppContent(t)}</div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   RENDER: CODE RUN — 코드 실행하기 (Colab 스타일)
+========================================================================= */
+function renderCodeRun(){
+  const t = S.currentTool; if(!t) return;
+  const cr = S.codeRun;
+  const consoleHtml = cr.running
+    ? `<span class="console-muted">▶ 실행 중입니다...</span>`
+    : (cr.ran
+      ? `✔ 실행 완료 (2.3s)\n<span class="console-muted">https://example-shop.com/products 크롤링 완료 → price_report_2026-07-15.csv 저장됨</span>\n\n42개 상품 가격 정보를 수집했습니다.\nname,price\n무선 이어폰 Pro,129,000원\n스마트워치 Lite,89,000원\n블루투스 스피커 Mini,45,000원\n...`
+      : `<span class="console-muted">▶ 실행 버튼을 눌러 코드를 실행해보세요.</span>`);
+  const generatedFiles = cr.ran ? [{name:'price_report_2026-07-15.csv',icon:'📄'},{name:'price_trend_chart.png',icon:'🖼️'}] : [];
+
+  document.getElementById('view-coderun').innerHTML = `
+    <button class="detail-back" onclick="openDetail('${t.id}')">← 상세 페이지로</button>
+    <div class="colab-layout">
+      <div class="code-panel">
+        <div class="code-panel-head">
+          <span class="code-panel-filename">📄 ${t.id}_script.py</span>
+          <button class="run-btn" onclick="crRun()" ${cr.running?'disabled':''}>${cr.running?'실행 중…':'▶ 실행'}</button>
+        </div>
+        <pre class="code-editor">${(t.scriptCode||'# 코드가 없습니다').replace(/</g,'&lt;')}</pre>
+        <div class="code-console">${consoleHtml}</div>
+      </div>
+      <div class="file-panel">
+        <div>
+          <div class="file-panel-title" style="margin-bottom:8px;">파일 업로드</div>
+          <div class="upload-zone" id="crUpload" ondragover="crDragOver(event)" ondragleave="crDragLeave()" ondrop="crDrop(event)" onclick="document.getElementById('crFileInput').click()">
+            📎 파일을 드래그하거나<br>클릭해서 업로드
+          </div>
+          <input type="file" id="crFileInput" multiple style="display:none;" onchange="crFileInput(this)">
+        </div>
+        ${cr.uploadedFiles.length ? `
+        <div>
+          <div class="file-panel-title" style="margin-bottom:8px;">업로드된 파일</div>
+          ${cr.uploadedFiles.map(f=>`
+            <div class="file-chip" style="margin-bottom:6px;">
+              <span class="file-chip-icon">📄</span>
+              <span class="file-chip-name">${f.name}</span>
+            </div>`).join('')}
+        </div>` : ''}
+        <div>
+          <div class="file-panel-title" style="margin-bottom:8px;">생성된 파일</div>
+          ${generatedFiles.length ? generatedFiles.map(f=>`
+            <div class="file-chip" style="margin-bottom:6px;">
+              <span class="file-chip-icon">${f.icon}</span>
+              <span class="file-chip-name">${f.name}</span>
+              <button class="file-chip-dl" onclick="crDownload('${f.name}')">다운로드</button>
+            </div>`).join('') : `<div style="font-size:11.5px;color:var(--text-400);">코드를 실행하면 여기에 표시됩니다.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   RENDER: MY PAGE
+========================================================================= */
+function switchMyTab(tab){ S.myTab=tab; renderMypage(); }
+function questSectionInlineHtml(){
+  const {idx, stage:s, remainingAxp, items, remainCount} = getCurrentQuestData();
+  return `
+  <div class="profile-quest-block">
+    <div class="profile-quest-head">
+      <span class="section-title" style="margin:0;font-size:13px;"><span class="dot"></span>📍 나의 위치 · 남은 퀘스트</span>
+      <button class="btn btn-ghost btn-sm" style="padding:4px 2px;" onclick="axpInfoModal()">${mapIconSvg()} 지도</button>
+    </div>
+    <p class="task-section-desc" style="margin-bottom:10px;">현재 <b style="color:var(--navy-900);">Lv.${idx+1} · ${s.name}</b> (${s.focus}) · 다음 단계까지 <b style="color:var(--indigo-600);">${remainingAxp} AXP</b> 남음</p>
+    ${questListHtml(items)}
+    <p style="font-size:11px;color:var(--text-400);margin:12px 0 0;">${remainCount>0?`아직 ${remainCount}개 퀘스트가 남았어요. 조금만 더 힘내봐요! 💪`:'모든 조건을 달성했어요! 곧 다음 단계로 올라가요 🎉'}</p>
+  </div>`;
+}
+function renderMypage(){
+  S.myTab = S.myTab || 'favorites';
+  const myTools = TOOLS.filter(t=>t.author===USER.name);
+  const favTools = TOOLS.filter(t=>S.favorites.has(t.id));
+
+  let panelHtml='';
+  if(S.myTab==='registered'){
+    panelHtml = myTools.length? `<div class="tool-grid">${myTools.map(toolCardHtml).join('')}</div>`
+      : `<div class="empty-state"><div class="empty-state-title">등록한 AX 툴이 없습니다</div><div class="empty-state-desc">첫 AX 툴을 등록해 동료들과 나눠보세요.</div><button class="btn btn-primary" style="margin-top:14px;" onclick="go('register')">AX 툴 등록하기</button></div>`;
+  } else if(S.myTab==='favorites'){
+    panelHtml = favTools.length? `<div class="tool-grid">${favTools.map(toolCardHtml).join('')}</div>`
+      : `<div class="empty-state"><div class="empty-state-title">즐겨찾기한 툴이 없습니다</div><div class="empty-state-desc">스토어에서 별표를 눌러 저장해보세요.</div></div>`;
+  } else {
+    panelHtml = S.myFusions.length? `
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        ${S.myFusions.map(f=>`
+          <div class="card" style="padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+            <div>
+              <div style="font-weight:800;font-size:14px;margin-bottom:6px;">${f.name}</div>
+              <div style="font-size:12px;color:var(--text-600);">${f.nodes.map(n=>n.title).join('  →  ')}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-shrink:0;">
+              <button class="btn btn-outline btn-sm" onclick="go('fusion')">열어보기</button>
+              <button class="btn btn-primary btn-sm" onclick="openFusionRunModal('${f.id}')">▶ 실행하기</button>
+            </div>
+          </div>`).join('')}
+      </div>` : `<div class="empty-state"><div class="empty-state-title">저장된 융합 워크플로우가 없습니다</div><div class="empty-state-desc">AX 융합 공간에서 나만의 파이프라인을 만들어보세요.</div><button class="btn btn-primary" style="margin-top:14px;" onclick="go('fusion')">AX 융합 시작하기</button></div>`;
+  }
+
+  document.getElementById('view-mypage').innerHTML = `
+    <div class="mypage-head">
+      <div class="profile-card">
+        <div class="profile-top">
+          <span class="avatar lg">${USER.initials}</span>
+          <div>
+            <div class="profile-name">${USER.name}</div>
+            <div class="profile-dept">${USER.dept}</div>
+          </div>
+          <div class="profile-rank-chip">${ICONS.flag} 사내 랭킹 ${USER.rank}위</div>
+        </div>
+        <div class="profile-stats-grid">
+          <div class="profile-stat"><div class="profile-stat-num">${USER.registered}</div><div class="profile-stat-label">AX 등록</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">${S.myFusions.length}</div><div class="profile-stat-label">AX 툴 융합</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">${USER.likes}</div><div class="profile-stat-label">받은 즐겨찾기</div></div>
+          <div class="profile-stat"><div class="profile-stat-num">${USER.axp}</div><div class="profile-stat-label">AXP</div></div>
+        </div>
+        ${questSectionInlineHtml()}
+      </div>
+      <div class="mountain-large-card">
+        <div class="mountain-large-head">
+          <span class="mountain-large-title">${ICONS.flag} AXP 등반 현황</span>
+          <button class="info-btn on-dark" onclick="axpInfoModal()" title="등반 지도 보기">${mapIconSvg()}</button>
+        </div>
+        ${axpVisualHtml(USER.axp,true,'my')}
+        <div class="axp-progress-label" style="color:#C9D6EE;">
+          <span class="axp-level-name" style="color:#7DD3FC;">Lv.${stageOf(USER.axp)+1} ${STAGES[stageOf(USER.axp)].name}</span>
+          <span>${USER.axp} / ${STAGES[stageOf(USER.axp)].target} AXP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card task-section-card">
+      <div class="task-section-head">
+        <span class="section-title" style="margin:0;"><span class="dot"></span>나의 업무</span>
+        <button class="btn btn-outline btn-sm" onclick="openTaskModal()">${ICONS.plus} 업무 추가</button>
+      </div>
+      <p class="task-section-desc">AX 툴 활용의 첫걸음인 업무 파악하기 입니다. 업무를 세분화하여 작성해주세요.</p>
+      ${S.myTasks.length ? `<div class="task-card-grid">${S.myTasks.map(taskCardHtml).join('')}</div>` : `<div class="empty-state" style="padding:30px 10px;"><div class="empty-state-title">등록된 업무가 없습니다</div><div class="empty-state-desc">업무를 절차별로 나누어 등록해보세요.</div></div>`}
+    </div>
+
+    <div class="tabs-nav">
+      <button class="tab-btn ${S.myTab==='favorites'?'active':''}" onclick="switchMyTab('favorites')">즐겨찾기</button>
+      <button class="tab-btn ${S.myTab==='fusion'?'active':''}" onclick="switchMyTab('fusion')">나의 융합 공간</button>
+      <button class="tab-btn ${S.myTab==='registered'?'active':''}" onclick="switchMyTab('registered')">내가 등록한 AX 툴</button>
+    </div>
+    <div class="tab-panel active">${panelHtml}</div>
+  `;
+}
+
+/* ---------- My tasks: card + register modal ---------- */
+/* 업무 절차 텍스트에 어울리는 AX 툴을 키워드 기반으로 추천 */
+function findToolForStep(stepText){
+  const lower = (stepText||'').toLowerCase();
+  const matchers = [
+    {kw:['뉴스','기사','브리핑','트렌드'], toolId:'t1'},
+    {kw:['회의록','녹음','액션아이템','회의'], toolId:'t2'},
+    {kw:['엑셀','데이터','인사이트','통계'], toolId:'t3'},
+    {kw:['문의','고객','분류','cs','상담'], toolId:'t4'},
+    {kw:['카드뉴스','뉴스레터','이미지','디자인','홍보'], toolId:'t5'},
+    {kw:['코드','리뷰','pr','개발','버그'], toolId:'t6'},
+    {kw:['크롤링','웹사이트','모니터링','스크래핑'], toolId:'t7'},
+    {kw:['일정','스케줄','조율','시간'], toolId:'t8'},
+  ];
+  for(const m of matchers){ if(m.kw.some(k=>lower.includes(k))) return TOOLS.find(x=>x.id===m.toolId); }
+  return null;
+}
+/* 같은 업무 안에서 동일 AX 툴이 두 단계 이상에 겹쳐 매칭되면(진짜 그 단계만의 툴이라 보기 어려우므로)
+   해당 단계들은 모두 비워두고, 한 단계에만 고유하게 매칭되는 경우에만 표시한다 */
+function matchToolsForTask(task){
+  const raw = task.steps.map(s=>findToolForStep(s));
+  const counts = {};
+  raw.forEach(tool=>{ if(tool) counts[tool.id]=(counts[tool.id]||0)+1; });
+  return raw.map(tool => (tool && counts[tool.id]===1) ? tool : null);
+}
+/* 각 업무 절차에 등록된 카테고리와 일치하는, 이미 등록된 AX 툴을 추천한다.
+   (같은 툴이 여러 단계에 중복 매칭되면 진짜 그 단계만의 추천으로 보기 어려우므로 비워둔다) */
+function matchToolsForTaskByCategory(task, pool){
+  pool = pool || TOOLS;
+  const cats = task.stepCategories || [];
+  const raw = cats.map(cat=>{
+    if(!cat) return null;
+    const candidates = pool.filter(t=>t.cat===cat);
+    if(!candidates.length) return null;
+    return [...candidates].sort((a,b)=>b.likes-a.likes)[0];
+  });
+  const counts = {};
+  raw.forEach(tool=>{ if(tool) counts[tool.id]=(counts[tool.id]||0)+1; });
+  return raw.map(tool => (tool && counts[tool.id]===1) ? tool : null);
+}
+function taskCardHtml(t){
+  return `
+  <div class="task-card">
+    <div class="task-card-head">
+      <span class="task-card-title">${t.title}</span>
+      <button class="task-del-btn" onclick="deleteTask('${t.id}')">삭제</button>
+    </div>
+    <div class="task-timeline">
+      ${t.steps.map((s,i)=>`
+        <div class="task-timeline-item">
+          <div class="task-timeline-marker">
+            <span class="task-timeline-num">${i+1}</span>
+            ${i<t.steps.length-1?'<span class="task-timeline-line"></span>':''}
+          </div>
+          <div class="task-timeline-text">${s}${t.stepCategories && t.stepCategories[i] ? `<span class="task-step-cat-label">${t.stepCategories[i]}</span>` : ''}</div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+function deleteTask(id){ S.myTasks=S.myTasks.filter(t=>t.id!==id); renderMypage(); toast('업무를 삭제했습니다.'); }
+function openTaskModal(){ S.taskDraft={title:'',steps:[''],stepCategories:[[]]}; renderTaskModal(); }
+function toggleTaskStepCategory(i, cat){
+  const arr = S.taskDraft.stepCategories[i] || (S.taskDraft.stepCategories[i]=[]);
+  const idx = arr.indexOf(cat);
+  if(idx>-1) arr.splice(idx,1); else arr.push(cat);
+  renderTaskModal();
+}
+function renderTaskModal(){
+  const d=S.taskDraft;
+  openModal(`
+    <div class="modal-head"><span class="modal-title">내 업무 등록</span><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12.5px;color:var(--text-600);margin:-6px 0 14px;">업무를 세부 절차로 나누고, 절차마다 카테고리를 2개 이상 지정하면 더 정확한 AX 툴을 추천받을 수 있어요.</p>
+    <div class="form-group">
+      <label class="form-label">업무 이름</label>
+      <input class="form-input" placeholder="예: 조간 AI 뉴스 브리핑" value="${d.title}" oninput="S.taskDraft.title=this.value">
+    </div>
+    <div class="form-group">
+      <label class="form-label">세부 절차 &amp; 카테고리</label>
+      ${d.steps.map((s,i)=>`
+        <div class="task-step-edit-block">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span style="width:22px;text-align:center;font-size:11.5px;font-weight:800;color:var(--indigo-600);flex-shrink:0;">${i+1}</span>
+            <input class="form-input" placeholder="예: AI 관련 뉴스 검색" value="${s}" oninput="S.taskDraft.steps[${i}]=this.value">
+            ${d.steps.length>1?`<button class="btn-icon" style="flex-shrink:0;" onclick="S.taskDraft.steps.splice(${i},1);S.taskDraft.stepCategories.splice(${i},1);renderTaskModal()">✕</button>`:''}
+          </div>
+          <div class="task-step-cat-picker">
+            ${REG_CATEGORY_BASE.map(c=>`<button class="radio-pill sm ${(d.stepCategories[i]||[]).includes(c)?'selected':''}" onclick="toggleTaskStepCategory(${i},'${c}')">${c}</button>`).join('')}
+          </div>
+        </div>`).join('')}
+      <button class="add-step-btn" onclick="S.taskDraft.steps.push('');S.taskDraft.stepCategories.push([]);renderTaskModal()">${ICONS.plus} 절차 추가</button>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="saveTask()">업무 등록하기</button>
+  `);
+}
+function saveTask(){
+  if(!S.taskDraft.title.trim()){ toast('업무 이름을 입력해주세요.'); return; }
+  const rows = S.taskDraft.steps.map((s,i)=>({text:s.trim(), categories:[...(S.taskDraft.stepCategories[i]||[])]})).filter(r=>r.text);
+  if(!rows.length){ toast('세부 절차를 1개 이상 입력해주세요.'); return; }
+  S.myTasks.push({id:'task'+Date.now(), title:S.taskDraft.title.trim(), steps:rows.map(r=>r.text), stepCategories:rows.map(r=>r.categories)});
+  closeModal(); renderMypage(); toast('업무가 등록되었습니다.');
+}
+
+/* =========================================================================
+   RENDER: RANKING
+========================================================================= */
+/* AXP 격차를 구체적인 활동 조합(등록/즐겨찾기/댓글)으로 환산해 순위 도전 문구를 만든다 */
+function buildRankChallengeText(diff, metric, targetRank){
+  if(metric==='종합(AXP)'){
+    const POINTS = {reg:40, like:10, cmt:5};
+    let remaining = diff;
+    const reg = Math.floor(remaining/POINTS.reg); remaining -= reg*POINTS.reg;
+    const like = Math.floor(remaining/POINTS.like); remaining -= like*POINTS.like;
+    const cmt = remaining>0 ? Math.ceil(remaining/POINTS.cmt) : 0;
+    const parts=[];
+    if(reg>0) parts.push(`AX 툴 등록 ${reg}건`);
+    if(like>0) parts.push(`즐겨찾기 ${like}건`);
+    if(cmt>0) parts.push(`댓글 작성 ${cmt}번`);
+    if(!parts.length) parts.push('댓글 작성 1번');
+    return `${parts.join(', ')}으로 ${targetRank}위에 도전해보세요!`;
+  }
+  const label = metric==='AX 등록수' ? `AX 툴 등록 ${diff}건`
+    : metric==='AX 툴 융합' ? `AX 융합 ${diff}건`
+    : `즐겨찾기 ${diff}건 받기`;
+  const particle = label.endsWith('기') ? '로' : '으로';
+  return `${label}${particle} ${targetRank}위에 도전해보세요!`;
+}
+function renderRanking(){
+  S.rankTab = S.rankTab||'employee';
+  const metrics = ['종합(AXP)','AX 등록수','AX 툴 융합','즐겨찾기'];
+  const metricKey = {'종합(AXP)':'score','AX 등록수':'reg','AX 툴 융합':'fusion','즐겨찾기':'like'};
+  if(!S.rankMetric || !metrics.includes(S.rankMetric)) S.rankMetric = '종합(AXP)';
+
+  let bodyHtml='';
+  if(S.rankTab==='employee'){
+    const sorted=[...RANK_PEOPLE].sort((a,b)=>b[metricKey[S.rankMetric]]-a[metricKey[S.rankMetric]]);
+    const max=sorted[0][metricKey[S.rankMetric]];
+    const myIdx = sorted.findIndex(p=>p.name===USER.name);
+    bodyHtml = `
+      <div class="rank-row head"><div>순위</div><div>임직원</div><div>추이</div><div style="text-align:right;">${S.rankMetric}</div></div>
+      ${sorted.map((p,i)=>{
+        const rowHtml = `
+        <div class="rank-row">
+          <div class="rank-num ${i<3?'top':''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>
+          <div class="rank-person"><span class="avatar sm">${p.name[0]}</span><div><div class="rank-person-name">${p.name}${p.name===USER.name?' <span class="rank-me-badge">나</span>':''}</div><div class="rank-person-dept">${p.dept}</div></div></div>
+          <div class="rank-bar-wrap"><div class="rank-bar" style="width:${(p[metricKey[S.rankMetric]]/max*100)}%;"></div></div>
+          <div class="rank-score">${p[metricKey[S.rankMetric]]}</div>
+        </div>`;
+        if(i!==myIdx) return rowHtml;
+        let tip;
+        if(myIdx>0){
+          const above = sorted[myIdx-1];
+          const diff = above[metricKey[S.rankMetric]] - p[metricKey[S.rankMetric]];
+          const targetRank = myIdx; // 위 순위자의 현재 등수 (1-indexed)
+          tip = `🔥 ${buildRankChallengeText(diff, S.rankMetric, targetRank)}`;
+        } else {
+          tip = `🏆 현재 1위예요! 꾸준히 활동을 이어가 자리를 지켜보세요.`;
+        }
+        return `<div class="rank-row-me-wrap">${rowHtml}<div class="rank-tip-row">${tip}</div></div>`;
+      }).join('')}
+    `;
+  } else {
+    const sorted=[...RANK_DEPTS].sort((a,b)=>b.score-a.score);
+    const max=sorted[0].score;
+    const myDeptName = USER.dept.split(' ')[0];
+    bodyHtml = `
+      <div class="rank-row head"><div>순위</div><div>부서</div><div>추이</div><div style="text-align:right;">평균 AXP</div></div>
+      ${sorted.map((d,i)=>`
+        <div class="rank-row ${d.name===myDeptName?'is-me':''}">
+          <div class="rank-num ${i<3?'top':''}">${i<3?['🥇','🥈','🥉'][i]:i+1}</div>
+          <div class="rank-person"><span class="avatar sm" style="background:linear-gradient(135deg,var(--navy-800),var(--indigo-500));">${d.name[0]}</span><div><div class="rank-person-name">${d.name}${d.name===myDeptName?' <span class="rank-me-badge">내 부서</span>':''}</div></div></div>
+          <div class="rank-bar-wrap"><div class="rank-bar" style="width:${(d.score/max*100)}%;"></div></div>
+          <div class="rank-score">${d.score}</div>
+        </div>`).join('')}
+    `;
+  }
+
+  document.getElementById('view-ranking').innerHTML = `
+    <div class="eyebrow">Monthly Ranking</div>
+    <div style="font-size:22px;font-weight:800;margin-bottom:14px;">랭킹</div>
+    <div class="ranking-top-note">${ICONS.flag} 매달 1일 기준으로 초기화됩니다. 이번 달 활동을 랭킹에 반영하고 있어요.</div>
+
+    <div class="pill-tabs">
+      <button class="pill-tab ${S.rankTab==='employee'?'active':''}" onclick="S.rankTab='employee';renderRanking()">임직원 랭킹</button>
+      <button class="pill-tab ${S.rankTab==='dept'?'active':''}" onclick="S.rankTab='dept';renderRanking()">부서별 랭킹</button>
+    </div>
+
+    ${S.rankTab==='employee' ? `
+      <div class="rank-metric-chips">
+        ${metrics.map(m=>`<button class="pill-tab ${S.rankMetric===m?'active':''}" onclick="S.rankMetric='${m}';renderRanking()">${m}</button>`).join('')}
+      </div>` : `
+      <div class="ranking-top-note">팀원들의 평균 AXP로 순위가 산정됩니다.</div>`}
+
+    <div class="rank-table">${bodyHtml}</div>
+  `;
+}
+
+/* =========================================================================
+   RENDER: REGISTER WIZARD
+========================================================================= */
+const STEP_LABELS=['유형 선택','내용 입력','검증','세부 정보','승인 대기','배포 완료'];
+function wizardStepsHtml(){
+  return `<div class="wizard-steps">${STEP_LABELS.map((l,i)=>{
+    const n=i+1; const cls = n<S.registerStep?'done':(n===S.registerStep?'active':'');
+    return `<div class="wizard-step ${cls}"><div class="wizard-step-circle">${n<S.registerStep?'✓':n}</div><div class="wizard-step-label">${l}</div></div>${n<STEP_LABELS.length?`<div class="wizard-line ${n<S.registerStep?'done':''}"></div>`:''}`;
+  }).join('')}</div>`;
+}
+function selectType(type){ S.registerData.type=type; renderRegister(); }
+function addPromptStep(){ S.registerData.steps.push({ai:'claude',text:''}); renderRegister(); }
+function removePromptStep(i){ S.registerData.steps.splice(i,1); renderRegister(); }
+function updatePromptStep(i,field,val){ S.registerData.steps[i][field]=val; }
+function toggleStepCustom(i){ S.registerData.steps[i].needsCustom = !S.registerData.steps[i].needsCustom; renderRegister(); }
+function toggleRegCategory(cat){
+  const idx = S.registerData.categories.indexOf(cat);
+  if(idx>-1) S.registerData.categories.splice(idx,1);
+  else S.registerData.categories.push(cat);
+  renderRegister();
+}
+function addCustomCategory(){
+  const input = document.getElementById('customCatInput');
+  if(!input) return;
+  const val = input.value.trim();
+  if(!val) return;
+  if(!S.registerData.customCategories.includes(val)) S.registerData.customCategories.push(val);
+  if(!S.registerData.categories.includes(val)) S.registerData.categories.push(val);
+  renderRegister();
+}
+function regDragOver(e){ e.preventDefault(); const el=document.getElementById('regUpload'); if(el) el.classList.add('dragover'); }
+function regDragLeave(){ const el=document.getElementById('regUpload'); if(el) el.classList.remove('dragover'); }
+function regDrop(e){
+  e.preventDefault();
+  const el=document.getElementById('regUpload'); if(el) el.classList.remove('dragover');
+  const files = Array.from(e.dataTransfer.files || []);
+  files.forEach(f=>S.registerData.uploadedFiles.push({name:f.name, size:f.size}));
+  if(files.length) toast(`${files.length}개 파일이 첨부되었습니다.`);
+  renderRegister();
+}
+function regFileInputChange(input){
+  const files = Array.from(input.files || []);
+  files.forEach(f=>S.registerData.uploadedFiles.push({name:f.name, size:f.size}));
+  if(files.length) toast(`${files.length}개 파일이 첨부되었습니다.`);
+  renderRegister();
+}
+function removeRegFile(i){ S.registerData.uploadedFiles.splice(i,1); renderRegister(); }
+function goStep(n){
+  if(n>S.registerStep && S.registerStep===1 && !S.registerData.type){ toast('공유할 유형을 선택해주세요.'); return; }
+  if(n===3 && n>S.registerStep){ S.registerStep=3; renderRegister(); runVerification(); return; }
+  S.registerStep=n; renderRegister();
+  if(n===5) runApproval();
+}
+function verifyLinesFor(type){
+  // 결과공유: 링크 유효성 검사만 / 방법공유: 오류 없음(문법 검증)만 / 결과·방법: 둘 다
+  const linkCheck = {label:'링크 유효성 검사 중입니다...', doneLabel:'링크 유효성 검사', sub:'등록하신 링크에 정상적으로 접속됩니다.'};
+  const errorCheck = {label:'오류 검증 중입니다...', doneLabel:'오류 없음', sub:'프롬프트 문법 오류가 없습니다.'};
+  const securityCheck = {label:'보안 검증 중입니다...', doneLabel:'보안 검증 완료', sub:'민감정보 포함 여부 없음'};
+  let lines;
+  if(type==='result') lines=[linkCheck];
+  else if(type==='method') lines=[errorCheck];
+  else lines=[linkCheck, errorCheck];
+  return [...lines, securityCheck];
+}
+function runVerification(){
+  const lines = verifyLinesFor(S.registerData.type);
+  lines.forEach((l,i)=>{
+    setTimeout(()=>{
+      const el=document.getElementById('verifyLine'+i);
+      if(el) el.innerHTML=`<div class="verify-check-icon">${ICONS.check}</div><span class="verify-line-text">${l.doneLabel}</span><span class="verify-line-sub">${l.sub}</span>`;
+      if(i===lines.length-1){ const btn=document.getElementById('verifyNextBtn'); if(btn) btn.disabled=false; }
+    }, (i+1)*1100);
+  });
+}
+function runApproval(){
+  setTimeout(()=>{ S.registerStep=6; renderRegister(); toast('승인이 완료되어 배포되었습니다!'); }, 2600);
+}
+function submitRegister(){
+  if(!S.registerData.title.trim()){ toast('제목을 입력해주세요.'); return; }
+  S.registerStep=3; renderRegister(); runVerification();
+}
+function renderRegister(){
+  const d=S.registerData;
+  let inner='';
+
+  if(S.registerStep===1){
+    inner = `
+      <div class="wizard-panel-title">무엇을 공유하시겠어요?</div>
+      <p class="wizard-panel-sub">공유 유형에 따라 다음 입력 단계가 달라집니다.</p>
+      <div class="type-choice-grid">
+        <button class="type-choice ${d.type==='result'?'selected':''}" onclick="selectType('result')">
+          <div class="type-choice-icon">${ICONS.link}</div>
+          <div class="type-choice-title">결과 공유</div>
+          <div class="type-choice-desc">NotebookLM, Gemini Gems, 노코드 툴 등 완성된 결과물 링크를 공유합니다.</div>
+        </button>
+        <button class="type-choice ${d.type==='method'?'selected':''}" onclick="selectType('method')">
+          <div class="type-choice-icon">${ICONS.bulb}</div>
+          <div class="type-choice-title">방법 공유</div>
+          <div class="type-choice-desc">사용한 생성형 AI와 프롬프트 단계를 그대로 공유합니다.</div>
+        </button>
+        <button class="type-choice ${d.type==='both'?'selected':''}" onclick="selectType('both')">
+          <div class="type-choice-icon">${ICONS.star(false)}</div>
+          <div class="type-choice-title">결과 · 방법 모두 공유</div>
+          <div class="type-choice-desc">MCP, 자동화 스크립트 등 결과물과 이를 생성하기 위한 방법을 함께 공유합니다.</div>
+        </button>
+      </div>
+      <div class="wizard-actions"><span></span><button class="btn btn-primary" onclick="goStep(2)">다음 ${ICONS.arrowRight}</button></div>`;
+  }
+
+  else if(S.registerStep===2){
+    let content='';
+    if(d.type==='result'){
+      content += `
+        <div class="form-group">
+          <label class="form-label">결과 링크 또는 파일</label>
+          <input class="form-input" placeholder="https://..." value="${d.link}" oninput="S.registerData.link=this.value">
+          <div class="form-hint">파일을 첨부하시려면 링크 대신 사내 드라이브 공유 링크를 입력해주세요.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">결과 유형</label>
+          <div class="form-radio-row">
+            ${['NotebookLM','Gemini Gems','노코드 툴','직접 입력'].map(o=>`<button class="radio-pill ${d.resultType===o?'selected':''}" onclick="S.registerData.resultType='${o}';renderRegister()">${o}</button>`).join('')}
+          </div>
+          ${d.resultType==='직접 입력' ? `<input class="form-input" style="margin-top:10px;" placeholder="결과 유형을 직접 입력해주세요 (예: Notion AI)" value="${d.resultTypeCustom}" oninput="S.registerData.resultTypeCustom=this.value">` : ''}
+        </div>`;
+    }
+    if(d.type==='both'){
+      content += `
+        <div class="form-group">
+          <label class="form-label">결과 링크 또는 파일</label>
+          <input class="form-input" placeholder="https://..." value="${d.link}" oninput="S.registerData.link=this.value">
+          <div class="upload-zone" id="regUpload" style="margin-top:10px;" ondragover="regDragOver(event)" ondragleave="regDragLeave()" ondrop="regDrop(event)" onclick="document.getElementById('regFileInput').click()">
+            📎 파일을 드래그하거나 클릭해서 업로드
+          </div>
+          <input type="file" id="regFileInput" multiple style="display:none;" onchange="regFileInputChange(this)">
+          ${d.uploadedFiles.length ? `
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
+            ${d.uploadedFiles.map((f,i)=>`
+              <div class="file-chip">
+                <span class="file-chip-icon">📄</span>
+                <span class="file-chip-name">${f.name}</span>
+                <button class="fn-remove" onclick="removeRegFile(${i})">✕</button>
+              </div>`).join('')}
+          </div>` : ''}
+        </div>`;
+    }
+    if(d.type==='method' || d.type==='both'){
+      content += `
+        <div class="form-group">
+          <label class="form-label">활용한 생성형 AI</label>
+          <div class="form-radio-row">
+            ${['claude','gemini'].map(o=>`<button class="radio-pill ${d.steps[0]&&d.steps[0].ai===o?'selected':''}" onclick="S.registerData.steps.forEach(s=>s.ai='${o}');renderRegister()">${o==='claude'?'Claude':'Gemini'}</button>`).join('')}
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">프롬프트 단계</label>
+          ${d.steps.map((s,i)=>`
+            <div class="prompt-step-block">
+              <div class="prompt-step-block-head">
+                <span class="prompt-step-num">STEP ${i+1}</span>
+                ${d.steps.length>1?`<button class="remove-step-btn" onclick="removePromptStep(${i})">삭제</button>`:''}
+              </div>
+              <textarea class="form-textarea" placeholder="이 단계에서 사용한 프롬프트를 그대로 붙여넣어주세요." oninput="updatePromptStep(${i},'text',this.value)">${s.text}</textarea>
+              <button class="toggle-pill ${s.needsCustom?'on':''}" style="margin-top:8px;" onclick="toggleStepCustom(${i})">✏️ ${s.needsCustom?'사용자별 수정 필요 표시됨':'이 단계는 사용자마다 수정이 필요해요'}</button>
+            </div>`).join('')}
+          <button class="add-step-btn" onclick="addPromptStep()">${ICONS.plus} 프롬프트 단계 추가</button>
+        </div>`;
+    }
+    inner = `
+      <div class="wizard-panel-title">내용을 입력해주세요</div>
+      <p class="wizard-panel-sub">${d.type==='result'?'결과 공유':d.type==='method'?'방법 공유':'결과·방법 모두 공유'} 유형으로 등록합니다.</p>
+      ${content}
+      <div class="wizard-actions"><button class="btn btn-outline" onclick="goStep(1)">이전</button><button class="btn btn-primary" onclick="goStep(3)">다음 ${ICONS.arrowRight}</button></div>`;
+  }
+
+  else if(S.registerStep===3){
+    inner = `
+      <div class="wizard-panel-title" style="text-align:center;">검증 중입니다</div>
+      <p class="wizard-panel-sub" style="text-align:center;">잠시만 기다려주세요. 등록 내용을 자동으로 점검하고 있어요.</p>
+      <div class="verify-panel">
+        ${verifyLinesFor(d.type).map((l,i)=>`<div class="verify-line" id="verifyLine${i}"><div class="verify-spinner"></div><span class="verify-line-text">${l.label}</span></div>`).join('')}
+      </div>
+      <div class="wizard-actions"><span></span><button id="verifyNextBtn" class="btn btn-primary" disabled onclick="goStep(4)">다음 ${ICONS.arrowRight}</button></div>`;
+  }
+
+  else if(S.registerStep===4){
+    inner = `
+      <div class="wizard-panel-title">AI 자산 세부 정보</div>
+      <p class="wizard-panel-sub">동료들이 쉽게 찾을 수 있도록 정보를 채워주세요.</p>
+      <div class="form-group"><label class="form-label">제목</label><input class="form-input" placeholder="예: 조간 AI 뉴스 요약 리포트" value="${d.title}" oninput="S.registerData.title=this.value"></div>
+      <div class="form-group"><label class="form-label">소개</label><textarea class="form-textarea" placeholder="어떤 문제를 해결해주는 툴인지 소개해주세요." oninput="S.registerData.intro=this.value">${d.intro}</textarea></div>
+      <div class="form-group">
+        <label class="form-label">Input / Output</label>
+        <div style="display:flex;gap:10px;">
+          <div style="flex:1;">
+            <input class="form-input" placeholder="Input (예: 텍스트, 엑셀, URL)" value="${d.inputType}" oninput="S.registerData.inputType=this.value">
+          </div>
+          <div style="flex:1;">
+            <input class="form-input" placeholder="Output (예: 문서, 이미지, CSV)" value="${d.outputType}" oninput="S.registerData.outputType=this.value">
+          </div>
+        </div>
+        <div class="form-hint">이 AX 툴에 어떤 형태를 입력하면, 어떤 형태의 결과물이 나오는지 적어주세요.</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">공개 범위</label>
+        <div class="form-radio-row">${['전체공개','부서 내 공개','비공개'].map(o=>`<button class="radio-pill ${d.scope===o?'selected':''}" onclick="S.registerData.scope='${o}';renderRegister()">${o}</button>`).join('')}</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">직무 분류</label>
+        <div class="form-radio-row">${['기획','개발','경영지원','마케팅팀','CS','재무','디자인'].map(o=>`<button class="radio-pill ${d.job===o?'selected':''}" onclick="S.registerData.job='${o}';renderRegister()">${o}</button>`).join('')}</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">업무 분류 <span style="font-weight:500;color:var(--text-400);">(복수 선택 가능)</span></label>
+        <div class="form-radio-row">${[...REG_CATEGORY_BASE, ...d.customCategories].map(o=>`<button class="radio-pill ${d.categories.includes(o)?'selected':''}" onclick="toggleRegCategory('${o}')">${o}</button>`).join('')}</div>
+        <div class="input-row" style="margin-top:10px;">
+          <input id="customCatInput" placeholder="직접 입력 (예: 번역)" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCategory();}">
+          <button class="btn btn-outline btn-sm" onclick="addCustomCategory()">추가</button>
+        </div>
+      </div>
+      <div class="wizard-actions"><button class="btn btn-outline" onclick="goStep(3)">이전</button><button class="btn btn-primary" onclick="submitRegisterInfo()">다음 ${ICONS.arrowRight}</button></div>`;
+  }
+
+  else if(S.registerStep===5){
+    inner = `
+      <div class="approve-panel">
+        <div class="approve-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg></div>
+        <div class="wizard-panel-title">검증 조직 승인 대기 중</div>
+        <p class="wizard-panel-sub">검증 조직이 검토 후 승인하면 자동으로 배포됩니다.<br>보통 영업일 기준 1일 이내 처리돼요.</p>
+      </div>`;
+  }
+
+  else if(S.registerStep===6){
+    inner = `
+      <div class="approve-panel">
+        <div class="deploy-icon">${ICONS.check.replace('#fff','currentColor').replace('width="12" height="12"','width="30" height="30"')}</div>
+        <div class="wizard-panel-title">배포가 완료되었습니다 🎉</div>
+        <p class="wizard-panel-sub"><b>${d.title||'새 AX 툴'}</b>이(가) AX 툴 스토어에 등록되었습니다.<br>등록 활동으로 <b>+40 AXP</b>를 획득했어요!</p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;">
+          <button class="btn btn-outline" onclick="go('mypage')">마이페이지로</button>
+          <button class="btn btn-primary" onclick="go('store')">스토어에서 확인하기</button>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('view-register').innerHTML = `
+    <div class="eyebrow">Register New AX Tool</div>
+    <div style="font-size:22px;font-weight:800;margin-bottom:24px;">AX 툴 등록</div>
+    ${wizardStepsHtml()}
+    <div class="wizard-panel">${inner}</div>
+  `;
+}
+function submitRegisterInfo(){
+  if(!S.registerData.title.trim()){ toast('제목을 입력해주세요.'); return; }
+  S.registerStep=5; renderRegister(); runApproval();
+}
+
+/* =========================================================================
+   RENDER: FUSION
+========================================================================= */
+/* 융합 페이지에서 자산 이름을 클릭하면 전체 페이지 이동 대신 핵심 정보만 팝업으로 보여준다 */
+function openFusionAssetPopup(id){
+  const t = TOOLS.find(x=>x.id===id);
+  if(!t) return;
+  openModal(`
+    <div class="modal-head"><span class="modal-title">${t.title}</span><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      ${badgeHtml(t.type)}
+      ${aiUsedTagHtml(t)}
+    </div>
+    <p style="font-size:13px;color:var(--text-600);line-height:1.6;margin:0 0 14px;">${t.desc}</p>
+    <div class="detail-tags-row" style="margin-bottom:14px;">
+      ${[...new Set([t.cat, t.job, ...t.tags])].map(tag=>`<span class="tag">${tag}</span>`).join('')}
+    </div>
+    <div style="display:flex;gap:18px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:14px;">
+      <div class="dstat"><span class="dstat-num">${t.likes}</span><span class="dstat-label">즐겨찾기</span></div>
+      <div class="dstat"><span class="dstat-num">${t.fusion}</span><span class="dstat-label">융합</span></div>
+      <div class="dstat"><span class="dstat-num">${t.share}</span><span class="dstat-label">공유</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--text-400);margin:0 0 16px;">입력 <b style="color:var(--navy-900);">${t.inType}</b> → 출력 <b style="color:var(--navy-900);">${t.outType}</b></p>
+    <button class="btn btn-outline btn-block" onclick="closeModal();openDetail('${t.id}')">전체 상세 페이지 보기</button>
+  `);
+}
+function getFusionPaletteList(){
+  const q=(S.fusionPaletteSearch||'').trim();
+  let list = TOOLS.filter(t=>{
+    if(q && !(t.title.includes(q)||t.tags.join(',').includes(q))) return false;
+    if(S.fusionPaletteCat!=='전체' && t.cat!==S.fusionPaletteCat) return false;
+    if(S.fusionPaletteJob!=='전체' && t.job!==S.fusionPaletteJob) return false;
+    return true;
+  });
+  // AX 툴 스토어의 '등록된 AX 툴' 목록(인기순 상위 8개)과 항상 같은 자산만 보이도록 맞춘다
+  list = [...list].sort((a,b)=>b.likes-a.likes).slice(0,8);
+  return list;
+}
+function fusionPaletteHtml(){
+  const colors={'문서 작업':'#2563EB','회의':'#6366F1','데이터분석':'#22D3EE','고객대응':'#0EA5E9','디자인':'#4F46E5','개발':'#38BDF8','크롤링':'#0891B2','예약':'#7C3AED','요약':'#059669','메일':'#DB2777','일정':'#EA580C'};
+  const list = getFusionPaletteList();
+  if(!list.length) return `<div class="fusion-palette-empty">조건에 맞는 AX 자산이 없어요.</div>`;
+  return list.map(t=>`
+    <div class="palette-item" draggable="true" ondragstart="onDragStart(event,'${t.id}')">
+      <span class="pi-dot" style="background:${colors[t.cat]||'#2563EB'}"></span>
+      <span class="pi-title" onclick="event.stopPropagation();openFusionAssetPopup('${t.id}')" title="핵심 정보 보기">${t.title}</span>
+      <span class="pi-io">${t.inType}→${t.outType}</span>
+    </div>`).join('');
+}
+/* 스토어 상단처럼, 내가 등록한 업무 플로우를 드롭다운으로 골라 융합 페이지에서도 참고할 수 있게 한다 */
+function selectFusionTask(id){ S.fusionSelectedTaskId=id; renderFusion(); }
+function fusionTaskFlowHtml(){
+  if(!S.myTasks.length){
+    return `
+    <div class="store-recommend-strip" style="margin-bottom:26px;">
+      <div class="srs-head"><span class="srs-badge">MY FLOW</span><span class="srs-head-text">등록된 업무가 없어요</span></div>
+      <p style="font-size:12.5px;color:var(--text-600);margin:8px 0 0;">마이페이지에서 업무를 등록하면 나의 업무 플로우를 참고해서 융합할 수 있어요. <a onclick="go('mypage')" style="color:var(--blue-600);font-weight:700;cursor:pointer;">업무 등록하러 가기 →</a></p>
+    </div>`;
+  }
+  return `
+  <div class="store-recommend-strip" style="margin-bottom:26px;">
+    <div class="srs-head">
+      <span class="srs-badge">MY FLOW</span>
+      <span class="srs-head-text">나의 업무 프로세스</span>
+    </div>
+    ${S.myTasks.map(task=>`
+      <div class="fusion-flow-task-block">
+        <div class="fusion-flow-task-title">${task.title}</div>
+        <div class="process-flow">
+          ${task.steps.map((s,i)=>{
+            const cat = (task.stepCategories||[])[i];
+            return `
+            <div class="process-step-col">
+              <div class="process-step-label"><span class="tsc-num">${i+1}</span>${s}${cat?`<span class="process-step-cat">${cat}</span>`:''}</div>
+            </div>
+            ${i<task.steps.length-1 ? `<div class="process-arrow">${ICONS.arrowRight}</div>` : ''}`;
+          }).join('')}
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+function onDragStart(e,id){ e.dataTransfer.setData('text/plain', id); }
+function onCanvasDragOver(e){ e.preventDefault(); document.getElementById('fusionCanvas').classList.add('dragover'); }
+function onCanvasDragLeave(){ document.getElementById('fusionCanvas').classList.remove('dragover'); }
+function onCanvasDrop(e){
+  e.preventDefault();
+  document.getElementById('fusionCanvas').classList.remove('dragover');
+  const id=e.dataTransfer.getData('text/plain');
+  const tool=TOOLS.find(t=>t.id===id);
+  if(tool) S.fusionNodes.push({...tool});
+  renderFusion();
+}
+function removeFusionNode(idx){ S.fusionNodes.splice(idx,1); renderFusion(); }
+function resolveConnector(afterIdx, converterId){
+  const conv=CONVERTERS.find(c=>c.id===converterId);
+  if(conv) S.fusionNodes.splice(afterIdx+1,0,{...conv,isConverter:true,title:conv.title});
+  renderFusion();
+}
+function converterPickerHtml(afterIdx, fromType){
+  const candidates=CONVERTERS.filter(c=>c.inType===fromType);
+  const list = candidates.length?candidates:CONVERTERS;
+  return `
+    <select class="filter-select" style="min-width:190px;" onchange="if(this.value)resolveConnector(${afterIdx},this.value)">
+      <option value="">변환 프로세스 선택</option>
+      ${list.map(c=>`<option value="${c.id}">${c.title}</option>`).join('')}
+    </select>`;
+}
+function saveFusion(){
+  if(S.fusionNodes.length<2){ toast('두 개 이상의 AX 자산을 연결해주세요.'); return; }
+  const defaultName = S.fusionNodes.map(n=>n.title).join(' + ').slice(0,30);
+  openModal(`
+    <div class="modal-head"><span class="modal-title">${ICONS.fusion} 융합 워크플로우 저장</span><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12.5px;color:var(--text-600);margin:-6px 0 14px;">이 이름으로 나의 융합 공간에 저장돼요. 마이페이지에서 언제든 다시 열어보거나 실행할 수 있어요.</p>
+    <div class="form-group">
+      <label class="form-label">워크플로우 이름</label>
+      <input id="fusionSaveNameInput" class="form-input" value="${defaultName}" placeholder="예: 뉴스 수집 → 요약 → 카드뉴스" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmSaveFusion();}">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="confirmSaveFusion()">저장하기</button>
+  `);
+}
+function confirmSaveFusion(){
+  const input = document.getElementById('fusionSaveNameInput');
+  const name = input ? input.value.trim() : '';
+  if(!name){ toast('이름을 입력해주세요.'); return; }
+  S.myFusions.push({id:'f'+Date.now(), name, nodes:[...S.fusionNodes]});
+  closeModal();
+  toast('융합 워크플로우가 나의 융합 공간에 저장되었습니다!');
+}
+
+/* ---------- 저장된 융합 워크플로우 실행 (단계별 순차 실행 → 결과 플랫폼 등록 → 다음 단계로 전달) ---------- */
+function openFusionRunModal(fusionId){
+  const fusion = S.myFusions.find(f=>f.id===fusionId);
+  if(!fusion) return;
+  S.fusionRun = {fusionId, stepStatus: fusion.nodes.map(()=>'pending'), running:false, done:false};
+  renderFusionRunModal();
+}
+function renderFusionRunModal(){
+  const run = S.fusionRun;
+  const fusion = S.myFusions.find(f=>f.id===run.fusionId);
+  if(!fusion) return;
+  const rows = fusion.nodes.map((n,i)=>{
+    const status = run.stepStatus[i];
+    const marker = status==='done'
+      ? `<div class="verify-check-icon">${ICONS.check}</div>`
+      : status==='running'
+        ? `<div class="verify-spinner"></div>`
+        : `<div class="stage-icon-chip" style="width:18px;height:18px;font-size:10px;">${i+1}</div>`;
+    const sub = status==='done' ? `${n.outType} 결과를 플랫폼에 등록하고 다음 단계로 전달했어요.`
+      : status==='running' ? '실행 중입니다...'
+      : '대기 중';
+    return `
+      <div class="verify-line">
+        ${marker}
+        <span class="verify-line-text">${n.title}</span>
+        <span class="verify-line-sub">${sub}</span>
+      </div>`;
+  }).join('');
+  openModal(`
+    <div class="modal-head"><span class="modal-title">▶ ${fusion.name} 실행</span><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <p style="font-size:12.5px;color:var(--text-600);margin:-6px 0 14px;">각 단계를 순서대로 실행해요. 한 단계의 결과가 플랫폼에 등록되면 바로 다음 단계의 입력으로 이어집니다.</p>
+    <div class="verify-panel" style="padding:6px 0 0;">
+      ${rows}
+    </div>
+    ${run.done ? `<div class="fusion-run-done">🎉 최종 결과물이 플레이그라운드 플랫폼에 등록되었습니다!<br><b>${fusion.nodes[fusion.nodes.length-1].title}</b>의 결과 · <span class="mono">${fusion.name.replace(/\s+/g,'_')}_result${fusion.nodes[fusion.nodes.length-1].outType==='이미지'?'.png':'.md'}</span></div>` : ''}
+    <button class="btn btn-primary btn-block" style="margin-top:16px;" ${run.running?'disabled':''} onclick="runFusionAll()">${run.done ? '다시 실행하기' : (run.running ? '실행 중...' : '전체 실행하기')}</button>
+  `);
+}
+function runFusionAll(){
+  S.fusionRun.running = true;
+  S.fusionRun.done = false;
+  S.fusionRun.stepStatus = S.fusionRun.stepStatus.map(()=>'pending');
+  renderFusionRunModal();
+  runFusionStep(0);
+}
+function runFusionStep(i){
+  const run = S.fusionRun;
+  const fusion = S.myFusions.find(f=>f.id===run.fusionId);
+  if(!fusion) return;
+  if(i>=fusion.nodes.length){
+    run.running = false;
+    run.done = true;
+    renderFusionRunModal();
+    toast('최종 결과물이 플랫폼에 등록되었습니다! 🎉');
+    return;
+  }
+  run.stepStatus[i] = 'running';
+  renderFusionRunModal();
+  setTimeout(()=>{
+    run.stepStatus[i] = 'done';
+    renderFusionRunModal();
+    setTimeout(()=>runFusionStep(i+1), 350);
+  }, 1000);
+}
+function clearFusion(){ S.fusionNodes=[]; renderFusion(); }
+function renderFusion(){
+  let canvasInner='';
+  if(S.fusionNodes.length===0){
+    canvasInner = `<div class="fusion-empty">왼쪽에서 AX 자산을 드래그해서 이곳에 놓아보세요.<br>순서대로 연결하면 새로운 워크플로우가 완성됩니다.</div>`;
+  } else {
+    canvasInner = S.fusionNodes.map((n,i)=>{
+      let connector='';
+      if(i>0){
+        const prev=S.fusionNodes[i-1];
+        if(prev.outType===n.inType){
+          connector = `<div class="connector-ok">✓ ${prev.outType} 형식으로 자동 연결됨</div>`;
+        } else {
+          connector = `<div class="connector-warn"><span class="connector-warn-text">⚠ 입력·출력 형식이 달라요 (${prev.outType} → ${n.inType})</span>${converterPickerHtml(i-1, prev.outType)}</div>`;
+        }
+      }
+      return `
+        ${connector}
+        <div class="fusion-node-row">
+          <div class="fusion-node ${n.isConverter?'converter-node':''}">
+            <div class="fn-index">${i+1}</div>
+            <div class="fn-body">
+              <div class="fn-title">${n.title}</div>
+              <div class="fn-io">입력 ${n.inType} → 출력 ${n.outType}</div>
+            </div>
+            <button class="fn-remove" onclick="removeFusionNode(${i})">✕</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  const paletteCats=['전체',...new Set(TOOLS.map(t=>t.cat))];
+  const paletteJobs=['전체',...new Set(TOOLS.map(t=>t.job))];
+
+  document.getElementById('view-fusion').innerHTML = `
+    <div class="eyebrow">AX Fusion Lab</div>
+    <div style="font-size:22px;font-weight:800;margin-bottom:6px;">AX 툴 융합</div>
+    <p style="font-size:13px;color:var(--text-600);margin:0 0 24px;">등록된 AX 자산을 드래그해서 연결하면 나만의 새로운 워크플로우를 만들 수 있어요.</p>
+
+    ${fusionTaskFlowHtml()}
+
+    <div class="fusion-layout">
+      <div class="fusion-palette">
+        <div class="fusion-palette-title">등록된 AX 자산 (드래그해서 오른쪽에 놓으세요)</div>
+        <div class="fusion-palette-filters">
+          <div class="search-input-wrap">
+            ${ICONS.search}
+            <input class="search-input" placeholder="자산 이름, 태그 검색" value="${S.fusionPaletteSearch}" oninput="S.fusionPaletteSearch=this.value;renderFusion()">
+          </div>
+          <div class="fusion-palette-filter-row">
+            <select onchange="S.fusionPaletteCat=this.value;renderFusion()">
+              ${paletteCats.map(c=>`<option ${S.fusionPaletteCat===c?'selected':''}>${c}</option>`).join('')}
+            </select>
+            <select onchange="S.fusionPaletteJob=this.value;renderFusion()">
+              ${paletteJobs.map(j=>`<option ${S.fusionPaletteJob===j?'selected':''}>${j}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="fusion-palette-list">
+          ${fusionPaletteHtml()}
+        </div>
+      </div>
+      <div>
+        <div class="fusion-toolbar">
+          <span style="font-size:12.5px;color:var(--text-600);font-weight:600;">${S.fusionNodes.length}개 자산 연결됨</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="clearFusion()">초기화</button>
+            <button class="btn btn-primary btn-sm" onclick="saveFusion()">${ICONS.plus} 나의 융합 공간에 저장</button>
+          </div>
+        </div>
+        <div class="fusion-canvas" id="fusionCanvas" ondragover="onCanvasDragOver(event)" ondragleave="onCanvasDragLeave()" ondrop="onCanvasDrop(event)">
+          ${canvasInner}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   MODAL
+========================================================================= */
+function openModal(html){
+  document.getElementById('modalRoot').innerHTML = `<div class="modal-overlay" onclick="if(event.target===this)closeModal()"><div class="modal-box">${html}</div></div>`;
+}
+function closeModal(){ document.getElementById('modalRoot').innerHTML=''; }
+
+/* =========================================================================
+   INIT
+========================================================================= */
+document.getElementById('navAvatar').textContent = USER.initials;
+document.getElementById('navName').textContent = USER.name;
+document.getElementById('navAxpVal').textContent = USER.axp;
+renderHome();
+</script>
+</body>
+</html>
